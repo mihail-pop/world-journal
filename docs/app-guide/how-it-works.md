@@ -1,49 +1,23 @@
 # How it works
 
-On this page I will explain the high-level flow of World Journal and the choices behind how it stores and refreshes information.
+## 1. Where the data comes from
 
-## 1. Where the Data Comes From
+World Journal uses these sources for news, maps and country facts.
 
-The country catalog and map geometry are bundled with the app from a pinned Natural Earth dataset. Country facts are also bundled as reviewed snapshots rather than fetched every time a page opens.
+* [Google News](https://news.google.com/) RSS for country searches and world headlines
+* Publisher RSS and Atom feeds for articles
+* Public YouTube channel feeds for recent videos
+* Bundled Natural Earth boundaries and Wikidata snapshots for country outlines and facts
+* [OpenFreeMap](https://openfreemap.org/) for the Terrain basemap
 
-Current news comes from external feeds:
-
-- Google News RSS for broad country and world searches;
-- RSS or Atom feeds published by regional news organizations;
-- public YouTube channel feeds for recent videos.
-
-The app stores article and video metadata from those feeds. Selecting an article opens its Google News link or publisher page. For Google News results, World Journal can pick a related article from a publisher that generally offers free access when the feed includes one.
+While the server is running, publisher and YouTube feeds refresh every six hours by default. Google News uses a separate 24-hour schedule. Both add one to five minutes to the interval.
 
 ## 2. Local Storage
 
-Personal data is saved in a local SQLite database. Uploaded journal images are stored in the local `media/` folder.
+Journal entries, favorites, presets and settings live in `database/db.sqlite3`. Uploaded images live in `media/`. The Windows installer keeps both folders under `library/`. Map position and video playback state are saved in your browser.
 
-This includes entries, collections, country tags, favorites, map presets, source preferences and custom territory edits. No external personal-data service is involved.
+News stores article and video details in a rolling archive. When the archive reaches the storage limit you chose in **Settings > Sources**, World Journal removes the oldest items. Entries saved to the Journal stay there until you delete them.
 
-Optional authentication uses a Django administrator account as one gate around the whole installation. It does not create separate data for each account. Everyone who is allowed into one installation shares the same journal and settings.
+## 3. Longevity and Source Reliability
 
-The installation shares its theme, font, home country, map display settings and active color preset across browsers. Each browser stores its own map camera and player layout.
-
-## 3. Feed Refreshing
-
-A scheduler starts when the app is opened and runs inside Django while the server is active. It refreshes enabled feeds with a small worker pool and keeps its progress across server restarts.
-
-Publisher feeds and YouTube channels use the interval from **Settings > Sources**, with options from two to twelve hours and a six-hour default. Google News uses a 24-hour interval. Both add one to five minutes to the next scheduled check. Google also has a separate delay between requests, which you can review or change with the info button next to **Refresh News**.
-
-Publisher and YouTube feeds take priority over Google News. Google checks frequently selected countries first in a new sweep and resumes an interrupted sweep from where it left off. Failed feeds retry at their normal interval or a later time requested by the publisher. Cached results can remain available in the meantime.
-
-> **Note:** The scheduler is intentionally part of the Django process. World Journal does not require Celery, Redis or a separate worker service.
-
-## 4. Page Memory
-
-World Journal uses Django templates and HTMX rather than a separate frontend application. Normal URLs still work directly, while top-level navigation replaces only the main content area.
-
-The browser retains one Map, Journal, News and Countries workspace. This is why the map canvas, camera, selected country, loaded tabs, reading position and unsaved Journal form can survive a trip to another section.
-
-The video player and notifications belong to the persistent shell. A full refresh starts a new workspace, and the player can restore its previous video and playback position from browser storage.
-
-## 5. Reliability and Longevity
-
-External feeds can move, fail or change format. They are kept behind adapters and source configuration so one provider does not define the entire app.
-
-The parts that matter most are local. A feed shutting down does not remove saved Journal entries, local images, favorites or presets. The app may need a new source configuration, but your explicit research remains on your machine and can be exported in a portable backup.
+Your Journal and bundled country facts stay available when a source goes offline. News can still show previously fetched articles and videos. If Terrain tiles are unavailable, switch to Simple or Adventure to use the bundled map.

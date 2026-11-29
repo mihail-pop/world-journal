@@ -1,72 +1,41 @@
 # Setup for Mac
 
-1. Download and install [Python 3.13](https://www.python.org/downloads/).
-
-    After installation, open the **Python 3.13** folder in Applications and run `Install Certificates.command`.
-
-2. Open Terminal inside the folder where you want to keep the app.
-
-3. Clone the repository and enter the project folder:
+1. Install [Python 3.13](https://www.python.org/downloads/macos/), then run `Install Certificates.command` from the **Python 3.13** folder in Applications.
+2. Open Terminal in the folder where you want to keep the app. Use your home folder (`cd ~`) if you plan to enable automatic startup. To open another folder, type `cd` followed by a space, drag the folder from Finder into Terminal and press **Enter**.
+3. Clone the repository and create the virtual environment.
 
     ```sh
     git clone https://github.com/mihail-pop/world-journal.git
     cd world-journal
+    python3.13 -m venv .venv
     ```
 
-    If Git is not installed, macOS will offer to install the Command Line Developer Tools. Install them and run the command again.
+    If macOS offers to install the Command Line Developer Tools when you run `git`, install them and try again.
 
-4. Create the virtual environment:
-
-    ```sh
-    python3 -m venv .venv
-    ```
-
-5. Install the dependencies:
+4. Install the dependencies, set up the database and collect static files.
 
     ```sh
     .venv/bin/python -m pip install -r requirements.txt
-    ```
-
-6. Create the database and news cache table:
-
-    ```sh
     .venv/bin/python manage.py migrate
     .venv/bin/python manage.py createcachetable world_journal_cache
-    ```
-
-7. Collect the static files used by both runserver and Waitress:
-
-    ```sh
     .venv/bin/python manage.py collectstatic --noinput
     ```
 
-8. Start World Journal with your IANA timezone:
-
-    Replace `Europe/Bucharest` with your timezone. It controls displayed dates, entered dates and date filters. If `TZ` is omitted, the app uses UTC.
+5. Start World Journal. Replace `Europe/London` with your timezone.
 
     ```sh
-    TZ=Europe/Bucharest .venv/bin/python manage.py runserver 0.0.0.0:8000 --noreload
+    TZ=Europe/London .venv/bin/python -m waitress --listen=0.0.0.0:8091 --threads=8 config.wsgi:application
     ```
 
-    Or use Waitress for a machine that will keep the app running:
-
-    ```sh
-    TZ=Europe/Bucharest .venv/bin/python -m waitress --listen=0.0.0.0:8000 --threads=8 config.wsgi:application
-    ```
-
-9. Open [http://localhost:8000](http://localhost:8000).
-
-The Terminal window must remain open while the app is running. Press `Control+C` in that window when you want to stop it.
+6. Open [http://localhost:8091](http://localhost:8091). Press `Ctrl+C` in Terminal to stop the app before enabling either startup option below.
 
 ## Access from Other Devices
 
-Hold `Option` and click the Wi-Fi icon to find the Mac's IP address. A device on the same trusted network can open an address such as `http://192.168.1.15:8000`.
+Hold **Option** and click the Wi-Fi icon to find your Mac's IP address. On a device on the same network, open an address like `http://192.168.1.15:8091`.
 
-Everyone who can reach the server can access the shared app unless [Authentication](../configuration/authentication.md) is enabled.
+## Start at Sign-in
 
-## Run Automatically on Startup
-
-Create `~/Library/LaunchAgents/com.worldjournal.plist` and replace `/PATH/TO/YOUR/` with the real project path:
+Run `mkdir -p ~/Library/LaunchAgents`, then save the following as a plain-text file at `~/Library/LaunchAgents/com.worldjournal.plist`. Replace both project paths and the timezone.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -80,14 +49,14 @@ Create `~/Library/LaunchAgents/com.worldjournal.plist` and replace `/PATH/TO/YOU
     <key>EnvironmentVariables</key>
     <dict>
         <key>TZ</key>
-        <string>Europe/Bucharest</string>
+        <string>Europe/London</string>
     </dict>
     <key>ProgramArguments</key>
     <array>
         <string>/PATH/TO/YOUR/world-journal/.venv/bin/python</string>
         <string>-m</string>
         <string>waitress</string>
-        <string>--listen=0.0.0.0:8000</string>
+        <string>--listen=0.0.0.0:8091</string>
         <string>--threads=8</string>
         <string>config.wsgi:application</string>
     </array>
@@ -97,21 +66,35 @@ Create `~/Library/LaunchAgents/com.worldjournal.plist` and replace `/PATH/TO/YOU
 </plist>
 ```
 
-Load the service:
+Load the agent in Terminal.
 
 ```sh
-launchctl load ~/Library/LaunchAgents/com.worldjournal.plist
+launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.worldjournal.plist
 ```
 
-Use `launchctl unload` with the same path to stop automatic startup.
+To stop it for the current session, replace `bootstrap` with `bootout`.
 
-## Run Automatically on Boot
+## Start Before Sign-in
 
-The same service can run before login from `/Library/LaunchDaemons/`, but system daemons require ownership and permission changes. Use the login LaunchAgent unless the Mac is a dedicated server and you are comfortable managing launchd services.
+Use a LaunchDaemon instead of the sign-in agent. Save a copy of the plist above as `com.worldjournal.plist` in the project folder and add these lines inside its main `<dict>`. Use the short username of the Mac account that owns the project.
+
+```xml
+<key>UserName</key>
+<string>YOUR_MAC_USERNAME</string>
+```
+
+From the project folder, install and start the daemon.
+
+```sh
+sudo install -o root -g wheel -m 600 com.worldjournal.plist /Library/LaunchDaemons/com.worldjournal.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/com.worldjournal.plist
+```
+
+To stop it, run `sudo launchctl bootout system /Library/LaunchDaemons/com.worldjournal.plist`.
 
 ## Updating
 
-Stop the server, open Terminal in the project folder and run:
+Make a backup in **Settings → Backup**, then stop the app. From the project folder, run the update commands and start the app again.
 
 ```sh
 git pull
@@ -120,10 +103,6 @@ git pull
 .venv/bin/python manage.py createcachetable world_journal_cache
 .venv/bin/python manage.py collectstatic --noinput
 ```
-
-Start the server again and perform a hard refresh in the browser so updated static files are loaded.
-
-> **Note:** Export a backup from **Settings > Backup** before a major update. The app keeps personal data in `database/db.sqlite3` and uploaded journal images in `media/`.
 
 <div markdown="1" style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
 

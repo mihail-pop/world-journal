@@ -1,71 +1,59 @@
 # Setup for Docker
 
-> **New to Docker?** If you have not used Docker before and plan to run the app on your personal computer, check the native Windows, Mac or Linux guides instead.
+1. Install [Git](https://git-scm.com/install) and [Docker with Compose](https://docs.docker.com/compose/install/), then start Docker.
+2. Clone the repository and enter the project folder.
 
-1. Clone the repository:
+    ```sh
+    git clone https://github.com/mihail-pop/world-journal.git
+    cd world-journal
+    ```
 
-		```sh
-		git clone https://github.com/mihail-pop/world-journal.git
-		cd world-journal
-		```
+3. In `docker-compose.yml`, uncomment `TZ` and set it to your timezone, for example `TZ=Europe/London`. If left unset, the app uses UTC.
+4. Start World Journal.
 
-2. Open `docker-compose.yml` in a text editor. Uncomment and update the `TZ` variable with your timezone.
+    ```sh
+    docker compose up -d
+    ```
 
-		```yaml
-		environment:
-			- TZ=Europe/Bucharest
-		```
+5. Open [http://localhost:8091](http://localhost:8091).
 
-		Use an IANA timezone such as `Europe/London`, `Europe/Bucharest` or `America/New_York`. This controls displayed dates, entered dates and date filters. If it is omitted, World Journal uses UTC. Set it even when Docker runs on Windows or macOS: the container does not detect the host computer's timezone.
+Your database (`database/db.sqlite3`) and media files (`media/`) stay in the project folder when you replace the container.
 
-3. Build and start the app:
-
-		```sh
-		docker compose up -d --build
-		```
-
-4. Open [http://localhost:8091](http://localhost:8091).
-
-World Journal uses port `8091` on the host so it can run next to Media Journal, which uses `8090`. The container still listens on port `8000` internally.
-
-The SQLite database lives in `database/db.sqlite3` and uploaded images in `media/`. Both folders remain on the host when the container is replaced.
+If port `8091` is taken, change the first number in `8091:8000` in `docker-compose.yml` and use that port in your browser.
 
 ## Updating
 
-From the project folder run:
+Run this from the project folder.
 
 ```sh
-git pull
-docker compose up -d --build
+docker compose up -d --pull always
 ```
-
-The container applies migrations, creates the database cache table and collects static files before Waitress starts.
-
-## Authentication
-
-If you expose the app outside a trusted local network, enable authentication by uncommenting this line in `docker-compose.yml`:
-
-```yaml
-environment:
-	- REQUIRE_LOGIN=True
-```
-
-Create the administrator account used to log in:
-
-```sh
-docker exec -it world-journal python manage.py createsuperuser
-```
-
-[Read the Authentication Guide](../configuration/authentication.md){ .md-button style="margin: 0 auto; display: block; width: fit-content;" }
 
 ## Remote Access
 
-For a custom domain, also set a unique `SECRET_KEY` and add the HTTPS origin:
+If you plan to use a tool like Cloudflare Tunnels to access the app remotely, you need to whitelist your domain name.
+
+Open `docker-compose.yml`, uncomment `CSRF_TRUSTED_ORIGINS` and add your remote URL.
 
 ```yaml
 environment:
-	- SECRET_KEY=replace-this-with-a-long-random-value
-	- CSRF_TRUSTED_ORIGINS=https://your-domain.com
+  - CSRF_TRUSTED_ORIGINS=https://your-domain.com
 ```
 
-[Read the Remote Access Guide](../configuration/remote-access.md){ .md-button style="margin: 0 auto; display: block; width: fit-content;" }
+If you have multiple domains, separate their URLs with commas.
+
+---
+
+## Authentication
+
+If you expose the app to the internet, it is highly recommended to turn on authentication. You can enable it by uncommenting `REQUIRE_LOGIN=True` in `docker-compose.yml`.
+
+Set a unique, random `SECRET_KEY` in `docker-compose.yml` before exposing the app to the internet.
+
+To log in, you will also need to create an administrator account (superuser).
+
+<div markdown="1" style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+
+[Read the Authentication Guide](../configuration/authentication.md){ .md-button }
+
+</div>

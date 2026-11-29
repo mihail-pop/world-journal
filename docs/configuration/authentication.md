@@ -1,122 +1,147 @@
-# Authentication
+## Authentication
 
-By default World Journal does not require a login. This is convenient for local use on one computer or a trusted home network.
+World Journal opens without a login by default.
 
-If you expose the app to the internet, enable the login gate. It protects app pages, CSS, JavaScript, map files and uploaded journal images. The login page includes its own styling and icon. Create the administrator account in the terminal.
+If you expose World Journal to the internet through a reverse proxy or Cloudflare Tunnel, you should enable authentication. A login will then be required to access the app, including uploaded journal images.
 
-The data is still shared. Authentication controls who can enter the app, but it does not create separate journals for different accounts.
+---
 
-## Step 1: Create an Account
+### Step 1: Create an Account
 
-=== "Docker"
-
-	```sh
-	docker exec -it world-journal python manage.py createsuperuser
-	```
-
-=== "Windows"
-
-	**Windows installer**
-
-	Open PowerShell in your installation folder, usually `%USERPROFILE%\WorldJournal`, and run:
-
-	```powershell
-	$journalRoot = (Get-Location).Path
-	$journalState = Get-Content -LiteralPath .\install-state.json -Raw | ConvertFrom-Json
-	$journalRelease = Join-Path $journalRoot ("releases\" + $journalState.active_release)
-	$env:DJANGO_SETTINGS_MODULE = "installed_settings"
-	$env:WORLD_JOURNAL_INSTALL_ROOT = $journalRoot
-	$env:WORLD_JOURNAL_STATIC_ROOT = Join-Path $journalRelease "staticfiles"
-	$env:PYTHONPATH = "$journalRoot\support;$journalRelease\application"
-	& "$journalRelease\env\Scripts\python.exe" "$journalRelease\application\manage.py" createsuperuser
-	```
-
-	You can close this PowerShell window when you finish.
-
-	**Manual install**
-
-	```powershell
-	.\.venv\Scripts\python.exe manage.py createsuperuser
-	```
-
-=== "Mac"
-
-	```sh
-	.venv/bin/python manage.py createsuperuser
-	```
-
-=== "Linux"
-
-	```sh
-	.venv/bin/python manage.py createsuperuser
-	```
-
-Django asks for a username, optional email and password. Nothing appears while the password is being typed.
-
-## Step 2: Enable the Login Screen
-
-Enable the login gate for your installation.
+Create an administrator account (superuser) before enabling login. Choose a username and password. The email address is optional.
 
 === "Docker"
 
-	Uncomment the variable in `docker-compose.yml`:
+    From the folder containing `docker-compose.yml`, run this while the app is running.
 
-	```yaml
-	environment:
-	  - REQUIRE_LOGIN=True
-	```
-
-	Restart the container:
-
-	```sh
-	docker compose up -d
-	```
+    ```sh
+    docker compose exec world-journal python manage.py createsuperuser
+    ```
 
 === "Windows"
 
-	**Windows installer**
+    **Windows installer**
 
-	Open `config.json` in your installation folder and set `require_login` to `true`. Use **Stop World Journal** in the Start menu, then open **World Journal** again.
+    Open PowerShell in your installation folder, usually `%USERPROFILE%\WorldJournal`.
 
-	**Manual install in PowerShell**
+    ```powershell
+    $journalRoot = (Get-Location).Path
+    $journalState = Get-Content -LiteralPath .\install-state.json -Raw | ConvertFrom-Json
+    $journalRelease = Join-Path $journalRoot ("releases\" + $journalState.active_release)
+    $env:DJANGO_SETTINGS_MODULE = "installed_settings"
+    $env:WORLD_JOURNAL_INSTALL_ROOT = $journalRoot
+    $env:WORLD_JOURNAL_STATIC_ROOT = Join-Path $journalRelease "staticfiles"
+    $env:PYTHONPATH = "$journalRoot\support;$journalRelease\application"
+    & "$journalRelease\env\Scripts\python.exe" "$journalRelease\application\manage.py" createsuperuser
+    ```
 
-	```powershell
-	$env:REQUIRE_LOGIN="True"
-	.\.venv\Scripts\python.exe manage.py runserver 0.0.0.0:8000 --noreload
-	```
+    Close this PowerShell window when you finish.
 
-	**Manual install in Command Prompt or a `.bat` file**
+    **Manual setup**
 
-	```bat
-	set REQUIRE_LOGIN=True
-	.venv\Scripts\python.exe manage.py runserver 0.0.0.0:8000 --noreload
-	```
+    Run this in PowerShell from the project folder.
+
+    ```powershell
+    .\.venv\Scripts\python.exe manage.py createsuperuser
+    ```
 
 === "Mac"
 
-	```sh
-	export REQUIRE_LOGIN=True
-	.venv/bin/python manage.py runserver 0.0.0.0:8000 --noreload
-	```
+    Run this from the project folder.
 
-	For a LaunchAgent, add it to `EnvironmentVariables`:
-
-	```xml
-	<key>REQUIRE_LOGIN</key>
-	<string>True</string>
-	```
+    ```sh
+    .venv/bin/python manage.py createsuperuser
+    ```
 
 === "Linux"
 
-	```sh
-	export REQUIRE_LOGIN=True
-	.venv/bin/python manage.py runserver 0.0.0.0:8000 --noreload
-	```
+    Run this from the project folder.
 
-	For systemd, add it under `[Service]`:
+    ```sh
+    .venv/bin/python manage.py createsuperuser
+    ```
 
-	```ini
-	Environment="REQUIRE_LOGIN=True"
-	```
+---
 
-When the setting is enabled, unauthenticated requests are redirected to `/login/`. Log out from the persistent header. When the setting is disabled, the login route returns to the Map and the app works without an account.
+### Step 2: Enable the Login Screen
+
+=== "Docker"
+
+    In `docker-compose.yml`, uncomment `REQUIRE_LOGIN=True` under `environment`.
+
+    ```yaml
+    environment:
+      - REQUIRE_LOGIN=True
+    ```
+
+    Apply the change.
+
+    ```sh
+    docker compose up -d
+    ```
+
+=== "Windows"
+
+    **Windows installer**
+
+    In your installation folder, set `require_login` to `true` in `config.json`. Select **Stop World Journal** in the Start menu, then open **World Journal** again.
+
+    **Manual setup**
+
+    Set this in PowerShell, then start the app from the same window.
+
+    ```powershell
+    $env:REQUIRE_LOGIN = "True"
+    ```
+
+    For Command Prompt or `run_world_journal.bat`, put this before the command that starts the app.
+
+    ```bat
+    set "REQUIRE_LOGIN=True"
+    ```
+
+=== "Mac"
+
+    **Automatic startup**
+
+    Add this to the existing `EnvironmentVariables` dictionary in `com.worldjournal.plist`.
+
+    ```xml
+    <key>REQUIRE_LOGIN</key>
+    <string>True</string>
+    ```
+
+    Reload the LaunchAgent using the [sign-in commands](../setup/mac.md#start-at-sign-in). For a LaunchDaemon, edit the project copy of the plist and use the [boot commands](../setup/mac.md#start-before-sign-in) to stop and reinstall it.
+
+    **Manual setup**
+
+    Set this in Terminal, then start the app from the same window.
+
+    ```sh
+    export REQUIRE_LOGIN=True
+    ```
+
+=== "Linux"
+
+    **Automatic startup**
+
+    Add this under `[Service]` in `/etc/systemd/system/worldjournal.service`.
+
+    ```ini
+    Environment="REQUIRE_LOGIN=True"
+    ```
+
+    Reload the configuration and restart the service.
+
+    ```sh
+    sudo systemctl daemon-reload
+    sudo systemctl restart worldjournal
+    ```
+
+    **Manual setup**
+
+    Set this in your terminal, then start the app from the same window.
+
+    ```sh
+    export REQUIRE_LOGIN=True
+    ```

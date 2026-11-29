@@ -1,116 +1,72 @@
 # How to use
 
-On this page I will describe the main parts of World Journal and the details that are useful when you start building your own research collection.
+## 1. Journal Entries
 
-## 1. Map
+### 1.1 Create or Save an Entry
 
-The Map is the main way to explore the app. Select a country to open its drawer, then move between Overview, Articles, Videos and Notes without losing the selected country.
+Press **+** in Journal to start an entry. The default type is Note. For an article or video, **Save** opens the editor with its details filled in. Hover over **Save** to reveal the small **+** for **Quick Save**. Selecting **Saved** removes the linked Journal entry.
 
-### 1.1 Map Types
+Under **Countries**, tag the places the entry relates to. It will appear in their **Notes** tabs. Choose a collection or leave it on **Automatic collection** to file it by type.
 
-World Journal has three map types:
+### 1.2 Write and Edit
 
-- **Terrain** uses the configured external map style for familiar geographic detail.
-- **Simple** uses bundled country geometry and removes roads, buildings and other unnecessary layers.
-- **Adventure** turns the world into an illustrated maritime atlas with its own colors, textures and artwork.
+Use the toolbar to format text, add links and make tables. Drag an image onto the page or use the image button. Paste a YouTube link on its own line to embed the video. Use **Add section** in the sidebar to split long entries into sections you can reorder.
 
-Your map type and display choices are shared across browsers. Each browser remembers its own camera position.
+Use **Source & video reference** to set a source URL, publication date or YouTube start time. **Event date** records when the event happened separately from when the story was published.
 
-### 1.2 Country Overview
+Changes autosave about once a minute. Press **Save** to save immediately and check the autosave icon before closing the tab.
 
-Overview shows bundled facts such as the capital, population, area, languages, currency and government when those facts are available. The facts are stored with the app, so opening an Overview does not make a live request to a facts service.
+### 1.3 Collections and Filters
 
-The map contains 238 ISO-backed entries and 14 custom territories from the pinned Natural Earth dataset. Custom territories can have their details edited locally. Their `X` identifiers belong only to World Journal and are not official ISO assignments.
+Press **Add** next to **Collections** to create a collection. Select a custom collection and use the edit button above the list to rename it.
 
-### 1.3 Articles and Videos
+Search entries or use **Type** with **Include** or **Exclude**. Sort by **Activity Date**, **Release Date**, **Event Date** or **Title**. **Activity Date** is when you last saved or updated the entry. Enter a date under **Activity Date** and press **Rewind** to step back through matching days.
 
-Articles combines a Google News country search with matching stories from enabled regional feeds. Videos uses public YouTube channel feeds. Every item keeps its publisher or channel visible.
+### 1.4 Read or Export an Entry
 
-The drawer can keep showing saved results if a source fails. Check **Settings > Sources** for warnings and retry controls.
+Open a saved entry for its reading view. Use **PDF / Print** to print or save a PDF from the browser. **Word (.docx)** downloads a Word document.
 
-> **Note:** Matching is a useful filter, not a claim that every relevant story was found. Regional items are matched through reviewed country names and aliases rather than by downloading article bodies.
+## 2. Main Pages & Features
 
-### 1.4 Favorites and Presets
+### 2.1 Map Page
 
-Favorite countries from the drawer so they are easier to recognize and revisit. Favorites are shared data stored in SQLite.
+Use the search icon in the header to find countries, capitals or cities. Selecting a result opens the map and the matching country drawer.
 
-Color presets let you create named country groups, assign colors and add group titles for the legend. The preset editor also lets you select countries directly on the map.
+Open the map menu to switch between **Terrain**, **Simple** and **Adventure**. The globe returns to world view. The home button appears after you pick a **Home country** in **Settings > Preferences**.
 
-## 2. Journal
+#### 2.1.1 Favorites and Color Presets
 
-The Journal is the permanent research space. News cache and archives can expire, but entries you explicitly save remain until you delete them.
+Use the heart in a country drawer to favorite it. The map menu cycles the display between hearts, a favorites list and hidden favorites.
 
-### 2.1 Entries and Collections
+Use **Color preset** in the map menu to switch presets. Press the adjacent **+** to create one on the map. Assign countries to color groups and give each group a name to label it in the legend.
 
-An entry can be a Note, Article, Video or Bookmark. New saves are placed into the matching automatic collection unless you choose another collection.
+### 2.2 Countries Page
 
-Entries support:
+Search or sort the directory to find a country. The directory and map drawer both have **Overview**, **Articles**, **Videos** and **Notes** tabs.
 
-- rich text with headings, lists and tables;
-- ordered subsections;
-- one or more country tags;
-- article and video references;
-- YouTube timestamps;
-- event dates;
-- local images;
-- favorite and pinned states.
+**Overview** shows country facts. Use **Choose note** to display an existing Journal entry or **Create** to write a new one. Use **Swap note** to replace the displayed entry. Custom territories have an **Edit details** button to change their name or facts.
 
-### 2.2 Writing and Autosave
+### 2.3 News Page
 
-Changed content autosaves approximately once per minute. Check the save status in the toolbar or use **Save** to save immediately.
+Switch between **Articles** and **Videos**. Search or filter by source and publication period, then scroll for more results. On **Articles**, pick the Google News country coverage and switch between Top Stories and Newest. On **Videos**, sort by views and select one or more channels.
 
-Entries with a YouTube reference can play the video inline or open it in the shared player. Use **PDF / Print** or **Word (.docx)** to export an entry.
+### 2.4 Video Player
 
-### 2.3 Country References
+Press a video thumbnail to open the player. Use **Open in player** in a Journal entry to play its videos in sequence. You can move, resize or pop out the player. Playback can continue as you change pages and resume at the saved position after a refresh.
 
-Use **Countries** in the editor to link an entry to one or more places. These links make the entry available from each country's Notes tab.
+Use the heart in the player to favorite the video in Journal. If a video cannot play in the app, use **Open on YouTube**.
 
-### 2.4 Search, Filters and Sorting
+### 2.5 Settings
 
-Search the Journal or narrow the list by collection, entry type, country and **Activity Date**, which is the last time the entry was saved or updated. Sort by Activity Date, Release Date, Event Date or Title. **Rewind** jumps to the previous day with matching activity.
+* **Preferences** changes the theme, font, home country, map type and map labels.
+* **Information** shows your installed release and the latest release.
 
-## 3. News
+#### 2.5.1 Backups
 
-The News page brings current results and archived coverage into one list per tab. Search or filter by source and publication period, then scroll to load more.
+**Settings > Backup** creates a ZIP of your Journal, uploaded images and other personal data. Keep the ZIP as downloaded. **Load Backup** previews what will be added or skipped before you confirm. Import keeps existing data.
 
-### 3.1 Sources
+#### 2.5.2 News Sources
 
-World Journal supports:
+In **Settings > Sources**, click a source card to enable or disable it. Use **+** next to **News sources** to add an RSS or Atom feed. Use **+** next to **YouTube channels** to add a channel.
 
-- Google News country and world RSS searches;
-- curated RSS and Atom feeds;
-- public YouTube channel feeds;
-- custom RSS feeds and YouTube channels added in Settings.
-
-Go to **Settings > Sources** to enable or disable sources, add custom ones, inspect health and request a refresh.
-
-### 3.2 Archive
-
-The archive stores article and video metadata. In **Settings > Sources**, choose an archive budget of **500 MB**, **1 GB** or **2 GB**. The default is 2 GB. World Journal removes the oldest items as needed to stay within the approximate storage budget and the 3 million item safety cap. Coverage for 90 days is a storage estimate.
-
-Save anything important to the Journal rather than relying on the archive as permanent storage.
-
-## 4. Countries
-
-Countries provides a searchable and sortable directory of the same places used by the Map and Journal. Favorites appear in their own section, and each country has larger Overview, Articles, Videos and Notes views.
-
-Selecting a custom territory exposes **Edit details** in Overview. Local edits can change its display name and facts without changing its stable identifier or existing relationships.
-
-## 5. Video Player
-
-Press Play on a supported YouTube item to load it into the shared player. The iframe is only created after that action and uses the privacy-enhanced YouTube domain.
-
-The player can be moved, minimized, expanded, popped out or closed. The same video can continue across app pages, and a full refresh can restore the video and playback position.
-
-Use the bookmark control to save the current video and continue writing in the Journal.
-
-## 6. Settings
-
-Settings is divided into Preferences, Backup, Sources and Information.
-
-- **Preferences** controls the theme, app font, home country, map type and map labels.
-- **Backup** exports or imports portable personal data.
-- **Sources** controls feeds, channels, refresh timing and source health.
-- **Information** shows the installed and latest releases, with links to report an issue or ask a question.
-
-Preferences, journal entries, favorites, presets, source choices and territory edits are shared through SQLite. The map camera and player layout are saved in the browser.
+**News Settings** controls the publisher and YouTube refresh interval and the archive storage limit. Use **Refresh now** to request an update or **Sources needing attention** to see feed errors. The info button beside **Refresh News** lets you view and adjust the time between Google News requests.

@@ -1,105 +1,73 @@
 # Setup for Linux (Ubuntu/Debian)
 
-1. Install Python, virtual environment support and Git:
+1. Install Python 3.13 and Git.
 
     ```sh
     sudo apt update
-    sudo apt install python3 python3-pip python3-venv git
+    sudo apt install python3.13 python3.13-venv git
     ```
 
-2. Navigate to the folder where you want to keep the app, then clone the repository:
+    If APT reports that the Python packages are unavailable, install Git with `sudo apt install git` and run `uv python install 3.13` after [installing uv](https://docs.astral.sh/uv/getting-started/installation/).
+
+2. Open a terminal in the folder where you want to keep the app.
 
     ```sh
     git clone https://github.com/mihail-pop/world-journal.git
     cd world-journal
+    python3.13 -m venv .venv
     ```
 
-3. Create the virtual environment:
-
-    ```sh
-    python3 -m venv .venv
-    ```
-
-4. Install the dependencies:
+3. Install the dependencies, set up the database and collect static files.
 
     ```sh
     .venv/bin/python -m pip install -r requirements.txt
-    ```
-
-5. Create the database and news cache table:
-
-    ```sh
     .venv/bin/python manage.py migrate
     .venv/bin/python manage.py createcachetable world_journal_cache
-    ```
-
-6. Collect the static files used by both runserver and Waitress:
-
-    ```sh
     .venv/bin/python manage.py collectstatic --noinput
     ```
 
-7. Start World Journal with your IANA timezone:
-
-    Replace `Europe/Bucharest` with your timezone. It controls displayed dates, entered dates and date filters. If `TZ` is omitted, the app uses UTC.
+4. Start World Journal. Replace `Europe/London` with your timezone.
 
     ```sh
-    TZ=Europe/Bucharest .venv/bin/python manage.py runserver 0.0.0.0:8000 --noreload
+    TZ=Europe/London .venv/bin/python -m waitress --listen=0.0.0.0:8091 --threads=8 config.wsgi:application
     ```
 
-    Or use Waitress for a machine that will keep the app running:
-
-    ```sh
-    TZ=Europe/Bucharest .venv/bin/python -m waitress --listen=0.0.0.0:8000 --threads=8 config.wsgi:application
-    ```
-
-8. Open [http://localhost:8000](http://localhost:8000).
-
-The terminal must remain open while the app is running. Press `Ctrl+C` when you want to stop it.
+5. Open [http://localhost:8091](http://localhost:8091). To stop the app, press `Ctrl+C` in the terminal.
 
 ## Access from Other Devices
 
-Find the host computer's IP address:
+Run `hostname -I` to find the host's IP address. On a device on the same network, open an address like `http://192.168.1.15:8091`.
 
-```sh
-hostname -I
-```
+## Start at Boot
 
-A device on the same trusted network can open an address such as `http://192.168.1.15:8000`. Everyone who can reach the server can access the shared app unless [Authentication](../configuration/authentication.md) is enabled.
-
-## Run Automatically on Boot
-
-Create `/etc/systemd/system/worldjournal.service` and replace the username and project path:
+Open the service file with `sudo nano /etc/systemd/system/worldjournal.service`. Paste the configuration below and replace the username, project paths and timezone.
 
 ```ini
 [Unit]
-Description=World Journal Waitress Server
+Description=World Journal
 After=network.target
 
 [Service]
 User=YOUR_LINUX_USERNAME
 WorkingDirectory=/PATH/TO/YOUR/world-journal
-Environment="TZ=Europe/Bucharest"
-ExecStart=/PATH/TO/YOUR/world-journal/.venv/bin/python -m waitress --listen=0.0.0.0:8000 --threads=8 config.wsgi:application
-Restart=always
+Environment="TZ=Europe/London"
+ExecStart="/PATH/TO/YOUR/world-journal/.venv/bin/python" -m waitress --listen=0.0.0.0:8091 --threads=8 config.wsgi:application
+Restart=on-failure
 
 [Install]
 WantedBy=multi-user.target
 ```
 
-Activate it:
+In nano, press `Ctrl+O`, then `Enter` to save and `Ctrl+X` to exit. Stop any copy running in your terminal before starting the service.
 
 ```sh
 sudo systemctl daemon-reload
-sudo systemctl start worldjournal
-sudo systemctl enable worldjournal
+sudo systemctl enable --now worldjournal
 ```
-
-Use `sudo systemctl status worldjournal` to inspect its state.
 
 ## Updating
 
-Stop the server, open a terminal in the project folder and run:
+Make a backup in **Settings → Backup**, then stop the app. If it runs as a service, use `sudo systemctl stop worldjournal`. From the project folder, run the update commands.
 
 ```sh
 git pull
@@ -109,9 +77,7 @@ git pull
 .venv/bin/python manage.py collectstatic --noinput
 ```
 
-Start the server again and perform a hard refresh in the browser so updated static files are loaded.
-
-> **Note:** Export a backup from **Settings > Backup** before a major update. The app keeps personal data in `database/db.sqlite3` and uploaded journal images in `media/`.
+Start the app again. For the service, use `sudo systemctl start worldjournal`.
 
 <div markdown="1" style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
 

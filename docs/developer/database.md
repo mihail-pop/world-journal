@@ -1,64 +1,41 @@
 # Database Schema
 
-World Journal uses Django's ORM with one local SQLite database. The schema keeps permanent personal research separate from temporary feed cache while allowing countries to connect the rest of the app.
+Django models live in `core/models.py`, `countries/models.py`, `journal/models.py` and `news/models.py`. The default SQLite database is `database/db.sqlite3`. The Windows installer stores it under `library/database/`.
 
-## Countries
+## Journal and Country Data
 
-`Country` stores the stable two-character identity used by routes and relationships. The original 238 entries use ISO-backed data. The 14 additional Natural Earth areas use reviewed local `X` keys and set `is_custom`.
+`Entry` and `EntrySection` share text and source fields through the abstract `ResearchContent` model. Rich text is stored as JSON in `body`. `body_text` holds plain text for search.
 
-Key related models are:
+`Country.code` is the key shared by Journal tags, favorites and presets. ISO codes cover most entries. Bundled custom territories use local `X` codes. Their display names and facts can be edited while their keys stay the same.
 
-- **`TerritoryDetails`** stores local fact and name overrides for custom territories.
-- **`CountryFavorite`** stores shared favorites.
-- **`CountrySelection`** counts country selections for Google News refresh ordering.
-- **`MapPreset`** stores each named color preset.
-- **`PresetCountry`** assigns a color to a country inside a preset.
-- **`PresetColorGroup`** stores optional group titles used by the legend.
-- **`CountryProfile`** connects a country Overview note to the Journal.
+## Key Models Overview
 
-Names are display data, not relationship keys. Editing a custom territory name does not replace its country row or break existing tags.
+### Journal
 
-## App Settings
+* **`Entry`** stores the main record, collection, country tags and source details. `updated_at` is the Activity Date. `created_at`, `source_published_at` and `event_date` record separate dates.
+* **`EntrySection`** stores ordered sections within an entry. Each section can have its own source or video reference.
+* **`Collection`** groups entries. **`Attachment`** links uploaded files under `media/` to an entry or section.
+* **`DeletedEntry`** records deleted IDs so an open editor cannot recreate them during autosave.
 
-`AppSettings` stores the shared Preferences, including the theme, font, home country, map display options and active color preset.
+### Countries and Settings
 
-## Journal
+* **`Country`** stores stable codes and names. **`TerritoryDetails`** holds edits to bundled custom territories.
+* **`CountryFavorite`** records favorites. **`CountrySelection`** counts selections to rank countries for the next Google News sweep.
+* **`MapPreset`** defines a preset. **`PresetCountry`** assigns a color to a country and **`PresetColorGroup`** stores legend labels and order.
+* **`CountryProfile`** links a country to its Overview note.
+* **`AppSettings`** holds shared preferences such as theme, font, map display, home country and active preset.
 
-`ResearchContent` contains the fields shared by entries and subsections. Both use JSON for rich-text documents and store structured article and video references.
+### News
 
-- **`Collection`** organizes entries.
-- **`Entry`** stores the main record, UUID, type, dates, flags and country relationships.
-- **`EntrySection`** stores ordered child sections.
-- **`Attachment`** stores metadata for uploaded local images.
-
-Uploaded files live under `media/`; the database stores their relationships and metadata. Signals handle deliberate cleanup when records are removed.
-
-## News
-
-Feed snapshots use Django's `world_journal_cache` database table. The durable news models are used for preferences, custom sources and bounded history:
-
-- **`ArchivedNews`** stores normalized article or video metadata for the rolling archive.
-- **`ArchivedNewsSource`** connects archived items to their source identity.
-- **`ArchivedNewsCountry`** records country matches.
-- **`ArchiveUsage`** tracks the estimated archive size and item count.
-- **`FeedState`** stores feed metadata and archive progress.
-- **`FeedSchedule`** stores refresh timing and the current Google News sweep.
-- **`SourcePreference`** stores enabled or disabled source choices.
-- **`NewsPreferences`** stores the refresh interval, archive budget and Google News request gaps.
-- **`CustomSource`** stores user-added feeds and channels.
-
-The archive keeps metadata within the selected budget of 500 MB, 1 GB or 2 GB, with 2 GB as the default and a 3 million item safety cap.
+* **`CustomSource`** stores user-added feeds or channels. **`SourcePreference`** stores enabled and disabled choices. **`NewsPreferences`** holds the refresh interval, archive budget and Google News request gaps.
+* **`FeedState`** indexes when each cached feed expires and what has been archived. **`FeedSchedule`** stores refresh deadlines and sweep progress. Feed payloads live separately in `world_journal_cache`.
+* **`ArchivedNews`** stores article and video metadata. **`ArchivedNewsSource`** records which feeds supplied an item and **`ArchivedNewsCountry`** records country matches.
+* **`ArchiveUsage`** tracks estimated bytes and item count for pruning. Journal saves are stored separately from the rolling archive.
 
 ## Backups and Migrations
 
-Django migrations are the source of truth for schema changes. Country catalog migrations also seed stable country rows that other records reference.
+The ZIP stores Journal entries, images, presets and settings. Login accounts and archived news stay in the local database. Map position and player state stay in the browser.
 
-Portable backups contain saved personal data and media. The current format is 12, and imports support formats 1 through 12.
+Import validates records and attachments before writing. It recalculates conflicts when you confirm, skips existing entries and adds new records in a database transaction.
 
-When adding or changing a stored model, review all of these areas together:
-
-1. the Django model and migration;
-2. portable export and import mappings;
-3. merge and conflict behavior;
-4. invalidation of retained browser views;
-5. documentation for any user-visible data.
+Django migrations define the schema and seed the country catalog. When changing a model included in backups, update the versioned mappings and import handling in `core/backups.py`.

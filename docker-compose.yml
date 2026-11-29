@@ -1,6 +1,5 @@
 services:
   world-journal:
-    build: .
     image: ghcr.io/mihail-pop/world-journal:latest
     container_name: world-journal
     restart: on-failure

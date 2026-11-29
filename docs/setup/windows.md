@@ -2,125 +2,70 @@
 
 ## Windows Installer
 
-On Windows 11, download `WorldJournalSetup.exe` from [GitHub Releases](https://github.com/mihail-pop/world-journal/releases) and run it. Setup installs its own Python and dependencies.
+For Windows 11, use the [Windows Installer](https://github.com/mihail-pop/world-journal/releases/latest/download/WorldJournalSetup.exe). Setup installs Python and the app's dependencies. You can choose a port, allow access from other devices on your network and start the app manually, at sign-in or before sign-in. Starting before sign-in or allowing network access may ask for administrator approval.
 
-Choose the installation folder, port and startup mode. You can start World Journal manually, when you sign in to Windows, or when Windows starts. Starting before sign-in uses a service and requires administrator approval. Enable **Allow access from other devices on this network** if you want to connect over your local network.
+Open **World Journal** from the Start menu or the optional desktop shortcut. This starts the app and opens it in your browser.
 
-Open **World Journal** from the Start menu or the optional desktop shortcut. The Start menu also has **Stop World Journal** and **Update World Journal**. An update keeps your library. The uninstaller keeps it unless you choose to remove it.
-
-The default installation folder is `%USERPROFILE%\WorldJournal`. Within it, the database is at `library/database/db.sqlite3` and uploaded images are in `library/media/`. See [Authentication](../configuration/authentication.md) to set up a login for an installed copy.
+Use **Update World Journal** in the Start menu to update and **Stop World Journal** to stop the app. Updates keep your library, and uninstalling lets you choose whether to keep it.
 
 ## Manual Setup
 
-1. Download and install [Python 3.13](https://www.python.org/downloads/). During installation enable **Add Python to PATH**.
-
-2. Install [Git for Windows](https://git-scm.com/install/windows), then open PowerShell in the folder where you want the app installed.
-
-3. Clone the repository and enter the project folder:
+1. Install [Python 3.13](https://www.python.org/downloads/windows/) and enable **Add Python to PATH** during setup. Install [Git for Windows](https://git-scm.com/install/windows).
+2. Open PowerShell in the folder where you want to keep the app, then run these commands.
 
     ```powershell
     git clone https://github.com/mihail-pop/world-journal.git
     cd world-journal
-    ```
-
-4. Create the virtual environment:
-
-    ```powershell
     python -m venv .venv
     ```
 
-5. Install the dependencies:
+3. Install the dependencies, set up the database and collect static files.
 
     ```powershell
     .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-    ```
-
-6. Create the database and news cache table:
-
-    ```powershell
     .\.venv\Scripts\python.exe manage.py migrate
     .\.venv\Scripts\python.exe manage.py createcachetable world_journal_cache
-    ```
-
-7. Collect the static files used by both runserver and Waitress:
-
-    ```powershell
     .\.venv\Scripts\python.exe manage.py collectstatic --noinput
     ```
 
-8. World Journal detects your Windows timezone automatically. To override it for this terminal, set `TZ` to your IANA timezone:
+4. Start World Journal.
 
     ```powershell
-    $env:TZ="Europe/Bucharest"
+    .\.venv\Scripts\python.exe -m waitress --listen=0.0.0.0:8091 --threads=8 config.wsgi:application
     ```
 
-    Dates, times and date filters use this timezone, including daylight-saving changes. Restart the server after changing the timezone.
-
-9. Start World Journal with Django:
-
-    ```powershell
-    .\.venv\Scripts\python.exe manage.py runserver 0.0.0.0:8000 --noreload
-    ```
-
-    Or use Waitress for a machine that will keep the app running:
-
-    ```powershell
-    .\.venv\Scripts\python.exe -m waitress --listen=0.0.0.0:8000 --threads=8 config.wsgi:application
-    ```
-
-10. Open [http://localhost:8000](http://localhost:8000).
-
-The terminal window must remain open while the app is running. Press `Ctrl+C` in that terminal when you want to stop it.
+5. Open [http://localhost:8091](http://localhost:8091). To stop the app, press `Ctrl+C` in PowerShell.
 
 ### Access from Other Devices
 
-Run `ipconfig` and find the host computer's IPv4 address. A device on the same trusted network can then open an address such as `http://192.168.1.15:8000`.
+Run `ipconfig` and find your computer's IPv4 address. On a device on the same network, open an address like `http://192.168.1.15:8091`. If Windows Firewall prompts you, allow access on your private network.
 
-Everyone who can reach the server can access the shared app unless [Authentication](../configuration/authentication.md) is enabled.
+### Start Automatically
 
-### Run Automatically on Startup
-
-Create `run_world_journal.bat` in the project folder and update the path:
+For a manual install, save this as `run_world_journal.bat` in the project folder and choose one of the startup options below.
 
 ```bat
 @echo off
-cd /d "C:\path\to\world-journal"
-set TZ=Europe/Bucharest
-set PY=.venv\Scripts\python.exe
-%PY% manage.py migrate
-%PY% manage.py createcachetable world_journal_cache
-%PY% manage.py collectstatic --noinput
-%PY% -m waitress --listen=0.0.0.0:8000 --threads=8 config.wsgi:application
+cd /d "%~dp0" || exit /b 1
+".\.venv\Scripts\python.exe" -m waitress --listen=0.0.0.0:8091 --threads=8 config.wsgi:application
 ```
 
-Press `Win+R`, enter `shell:startup` and create a `world_journal.vbs` file there:
+For **startup at sign-in**, press `Win+R`, enter `shell:startup` and put a shortcut to `run_world_journal.bat` in that folder. In the shortcut's properties, set **Run** to **Minimized**.
 
-```vbs
-Set WshShell = CreateObject("WScript.Shell")
-WshShell.Run """C:\path\to\world-journal\run_world_journal.bat""", 0
-Set WshShell = Nothing
-```
-
-This starts the app after you log into Windows without leaving a terminal window open.
-
-### Run Automatically on Boot
-
-To start World Journal before login, install the batch file as a Windows service with a service manager such as NSSM:
+For **startup before sign-in**, run these commands in a terminal as administrator. Reopen the terminal after installing NSSM if `nssm` is unavailable.
 
 ```powershell
-winget install nssm
+winget install --id NSSM.NSSM --exact
 nssm install WorldJournal
 ```
 
-Select `run_world_journal.bat` as the application path, install the service and start it with:
+In the **Application** tab, set **Path** to `cmd.exe` in your Windows `System32` folder, **Startup directory** to your project folder and **Arguments** to `/d /c run_world_journal.bat`. In the **Log on** tab, choose the Windows account that owns the installation. Click **Install service**, then run `nssm start WorldJournal`.
 
-```powershell
-nssm start WorldJournal
-```
+### Updating a Manual Install
 
-### Updating
+Make a backup in **Settings → Backup**, then stop the app. From the project folder, run the update commands and start the app again.
 
-Stop the server, open PowerShell in the project folder and run:
+If your manual install has no `.venv` folder, run `python -m venv .venv` first.
 
 ```powershell
 git pull
@@ -129,10 +74,6 @@ git pull
 .\.venv\Scripts\python.exe manage.py createcachetable world_journal_cache
 .\.venv\Scripts\python.exe manage.py collectstatic --noinput
 ```
-
-Start the server again and use `Ctrl+F5` in the browser so updated static files are loaded.
-
-> **Note:** Export a backup from **Settings > Backup** before a major update. A manual install keeps the database in `database/db.sqlite3` and uploaded journal images in `media/`.
 
 <div markdown="1" style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
 

@@ -1,94 +1,130 @@
-# Remote Access
+## Remote Access
 
-To access World Journal away from home, you have two main options.
+Use Tailscale for private access or a Cloudflare Tunnel to reach World Journal through a public URL.
 
-## Option 1: Private Access with Tailscale
+---
 
-[Tailscale](https://tailscale.com/) creates an encrypted private connection between your devices. Install it on the machine running World Journal and on each device that needs access.
+### Option 1: Tailscale
 
-- **Pros:** Private, simple and does not require opening a public port.
-- **Cons:** Tailscale must be installed on every device.
+Install [Tailscale](https://tailscale.com/) on the machine running World Journal and on each device you want to use. It connects your devices through an encrypted network and is free for personal use. You can use it without buying a domain or exposing the app to the internet.
 
-Authentication is still recommended if more than one person or device can reach the server.
+If you use Private DNS on Android (such as AdGuard DNS) and the Tailscale address fails to resolve, try turning off Private DNS.
 
-## Option 2: Public Access with a Tunnel
+#### HTTPS with Tailscale Serve
 
-A service such as [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/get-started/create-local-tunnel/) can expose the app through an HTTPS domain without forwarding a router port.
+Use [Tailscale Serve](https://tailscale.com/docs/reference/tailscale-cli/serve) for a private HTTPS address.
 
-Before doing this:
+1. Start World Journal and open a terminal on the machine running it.
+2. Run the command below. Replace `8091` if you chose a different port, including during Windows setup. If Tailscale asks you to enable HTTPS, follow the link it provides.
 
-1. enable [Authentication](authentication.md);
-2. set a unique `SECRET_KEY`;
-3. configure `CSRF_TRUSTED_ORIGINS` with the public HTTPS address;
-4. use Waitress rather than Django's development server.
+    ```sh
+    tailscale serve --bg http://127.0.0.1:8091
+    ```
 
-## Configuring a Domain
+3. Copy the HTTPS address printed by Tailscale, such as `https://your-device.your-tailnet.ts.net`. Add it to `CSRF_TRUSTED_ORIGINS` using the steps below, then restart World Journal.
+4. Open the address on your phone while connected to Tailscale.
 
-`CSRF_TRUSTED_ORIGINS` accepts one or more comma-separated origins. Include the `https://` prefix.
+The `--bg` option keeps Serve configured across reboots. To turn it off, run this command.
+
+```sh
+tailscale serve --https=443 off
+```
+
+---
+
+### Option 2: Cloudflare Tunnel
+
+A Cloudflare Tunnel connects World Journal to a public URL that you can open in a browser. You’ll need a domain set up in Cloudflare and `cloudflared` on the machine running the app. [Cloudflare Tunnel setup guide](https://developers.cloudflare.com/tunnel/get-started/)
+
+Registrars such as [Porkbun](https://porkbun.com/products/domains) sometimes offer domains for around $1–$2 for the first year. Check whether a free subdomain service works with Cloudflare before using it.
+
+Before making the app public, enable [authentication](authentication.md) and configure your HTTPS address below.
+
+---
+
+### Configuring the App for a Domain
+
+An HTTPS proxy can cause CSRF errors when you sign in or save changes. Set `CSRF_TRUSTED_ORIGINS` to the address you open in your browser. Include `https://` and any non-default port, and omit the trailing slash and page path. Separate multiple origins with commas.
+
+For a public Docker or manual install, also set `SECRET_KEY` alongside `CSRF_TRUSTED_ORIGINS` to a long random value. The Windows installer generates its own key. [Django’s secret key guidance](https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/#secret-key)
 
 === "Docker"
 
-	```yaml
-	environment:
-	  - REQUIRE_LOGIN=True
-	  - SECRET_KEY=replace-this-with-a-long-random-value
-	  - CSRF_TRUSTED_ORIGINS=https://your-domain.com
-	```
+    In `docker-compose.yml`, uncomment `CSRF_TRUSTED_ORIGINS` under `environment` and enter your HTTPS origin.
 
-	```sh
-	docker compose up -d
-	```
+    ```yaml
+    environment:
+      - CSRF_TRUSTED_ORIGINS=https://your-domain.com
+    ```
+
+    Apply the change.
+
+    ```sh
+    docker compose up -d
+    ```
 
 === "Windows"
 
-	**Windows installer**
+    **Windows installer**
 
-	Follow [Authentication](authentication.md) to create an account and enable login. In the installation folder's `config.json`, set `csrf_trusted_origins` to your public HTTPS origin, such as `https://your-domain.com`. The installer already creates a unique secret key.
+    In your installation folder, set `csrf_trusted_origins` in `config.json` to your HTTPS origin. Select **Stop World Journal** in the Start menu, then open **World Journal** again.
 
-	Use **Stop World Journal** in the Start menu, then open **World Journal** again. Point the tunnel or reverse proxy at the local port selected during Setup.
+    **Manual setup**
 
-	**Manual install in PowerShell**
+    Set this in PowerShell, then start the app from the same window.
 
-	```powershell
-	$env:REQUIRE_LOGIN="True"
-	$env:SECRET_KEY="replace-this-with-a-long-random-value"
-	$env:CSRF_TRUSTED_ORIGINS="https://your-domain.com"
-	.\.venv\Scripts\python.exe -m waitress --listen=0.0.0.0:8000 --threads=8 config.wsgi:application
-	```
+    ```powershell
+    $env:CSRF_TRUSTED_ORIGINS = "https://your-domain.com"
+    ```
 
-	**Manual install in Command Prompt or a `.bat` file**
+    For Command Prompt or `run_world_journal.bat`, put this before the command that starts the app.
 
-	```bat
-	set REQUIRE_LOGIN=True
-	set SECRET_KEY=replace-this-with-a-long-random-value
-	set CSRF_TRUSTED_ORIGINS=https://your-domain.com
-	.venv\Scripts\python.exe -m waitress --listen=0.0.0.0:8000 --threads=8 config.wsgi:application
-	```
+    ```bat
+    set "CSRF_TRUSTED_ORIGINS=https://your-domain.com"
+    ```
 
 === "Mac"
 
-	```sh
-	export REQUIRE_LOGIN=True
-	export SECRET_KEY=replace-this-with-a-long-random-value
-	export CSRF_TRUSTED_ORIGINS=https://your-domain.com
-	.venv/bin/python -m waitress --listen=0.0.0.0:8000 --threads=8 config.wsgi:application
-	```
+    **Automatic startup**
+
+    Add this to the existing `EnvironmentVariables` dictionary in `com.worldjournal.plist`.
+
+    ```xml
+    <key>CSRF_TRUSTED_ORIGINS</key>
+    <string>https://your-domain.com</string>
+    ```
+
+    Reload the LaunchAgent using the [sign-in commands](../setup/mac.md#start-at-sign-in). For a LaunchDaemon, edit the project copy of the plist and use the [boot commands](../setup/mac.md#start-before-sign-in) to stop and reinstall it.
+
+    **Manual setup**
+
+    Set this in Terminal, then start the app from the same window.
+
+    ```sh
+    export CSRF_TRUSTED_ORIGINS=https://your-domain.com
+    ```
 
 === "Linux"
 
-	Add the variables to the systemd service:
+    **Automatic startup**
 
-	```ini
-	Environment="REQUIRE_LOGIN=True"
-	Environment="SECRET_KEY=replace-this-with-a-long-random-value"
-	Environment="CSRF_TRUSTED_ORIGINS=https://your-domain.com"
-	```
+    Add this under `[Service]` in `/etc/systemd/system/worldjournal.service`.
 
-	Then restart it:
+    ```ini
+    Environment="CSRF_TRUSTED_ORIGINS=https://your-domain.com"
+    ```
 
-	```sh
-	sudo systemctl daemon-reload
-	sudo systemctl restart worldjournal
-	```
+    Reload the configuration and restart the service.
 
-World Journal does not provide HTTPS itself. The tunnel or reverse proxy must terminate HTTPS before forwarding requests to Waitress.
+    ```sh
+    sudo systemctl daemon-reload
+    sudo systemctl restart worldjournal
+    ```
+
+    **Manual setup**
+
+    Set this in your terminal, then start the app from the same window.
+
+    ```sh
+    export CSRF_TRUSTED_ORIGINS=https://your-domain.com
+    ```
