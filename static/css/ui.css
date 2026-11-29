@@ -506,7 +506,6 @@ html:has(dialog:is(.preset-duplicate-dialog, .journal-link-dialog)[open]) { over
 .journal-country-tags { align-items: center; }
 .journal-save-status { display: inline-flex; align-items: center; gap: .5rem; color: var(--ui-muted); font-size: .95rem; max-width: 100%; overflow-wrap: anywhere; }
 .journal-save-status::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: currentColor; flex: 0 0 auto; }
-.journal-save-status[data-save-state=saved] { color: var(--special-color); }
 .journal-save-status[data-save-state=saving]::before { width: .8rem; height: .8rem; border: 2px solid currentColor; border-right-color: transparent; background: transparent; animation: journal-saving .8s linear infinite; }
 .journal-save-status[data-save-state=error] { color: var(--color-danger, #d55b65); }
 @keyframes journal-saving { to { transform: rotate(360deg); } }
@@ -1304,10 +1303,10 @@ body:has(.journal-writer) .select-menu :is(.select-search, .select-option, .sele
 .journal-autosave-status { display: inline-flex; width: 2rem; height: 2rem; justify-content: center; flex: 0 0 auto; color: var(--ui-muted); }
 .journal-autosave-status::before { display: none; }
 .journal-autosave-status[data-save-state=dirty] { color: #c99a38; }
-.journal-autosave-status:is([data-save-state=saving], [data-save-state=saved]) { color: #22c55e; }
+.journal-autosave-status[data-save-state=saving] { color: #22c55e; }
 .journal-autosave-status[data-save-state=error] { color: var(--ui-error); }
 .journal-autosave-status[data-save-state=dirty] .icon { animation: journal-save-spin 3s linear infinite; }
-.journal-autosave-status:is([data-save-state=saving], [data-save-state=saved]) .icon { animation: journal-save-spin .85s linear infinite; }
+.journal-autosave-status[data-save-state=saving] .icon { animation: journal-save-spin .85s linear infinite; }
 @keyframes journal-save-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .journal-autosave-status[data-save-state] .icon { animation: none; } }
 @media (max-width: 68rem) {

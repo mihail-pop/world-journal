@@ -1,6 +1,7 @@
 import { dismissNotice, notify } from "../notifications.js";
 import { randomId } from "../random_id.js";
 
+const SAVE_INDICATOR_MIN_MS = 300;
 const editors = new Map();
 const replayLinks = new WeakSet();
 let registered = false;
@@ -12,11 +13,18 @@ function showStatus(state, message, status) {
     else output.textContent = message;
     output.title = message;
     output.setAttribute("aria-label", message);
+
+    // Only the arrow lingers. The status text updates as soon as the save completes.
+    clearTimeout(state.saveIndicatorTimer);
+    if (status === "saving") state.saveIndicatorStartedAt = performance.now();
+    if (status === "saved" && output.dataset.saveState === "saving") {
+        const remaining = SAVE_INDICATOR_MIN_MS - (performance.now() - state.saveIndicatorStartedAt);
+        if (remaining > 0) {
+            state.saveIndicatorTimer = setTimeout(() => { output.dataset.saveState = status; }, remaining);
+            return;
+        }
+    }
     output.dataset.saveState = status;
-    clearTimeout(state.statusTimer);
-    if (status === "saved") state.statusTimer = setTimeout(() => {
-        if (output.dataset.saveState === "saved") showStatus(state, "Autosave on · all changes saved", "idle");
-    }, 1000);
 }
 
 function trackEditor(form) {
@@ -147,7 +155,6 @@ export function registerJournalAutosave() {
         for (const [form, state] of editors) {
             if (form.elements.namedItem("entry_id")?.value !== removed) continue;
             form.dataset.journalDeleted = "true";
-            clearTimeout(state.statusTimer);
             dismissNotice(`autosave-${form.dataset.autosaveUrl}`);
             editors.delete(form);
         }
@@ -159,7 +166,6 @@ export function registerJournalAutosave() {
                 if (previous === form) continue;
                 const forget = () => {
                     if (previous.isConnected || state.pending || state.savedVersion !== state.version) return;
-                    clearTimeout(state.statusTimer);
                     dismissNotice(`autosave-${previous.dataset.autosaveUrl}`);
                     editors.delete(previous);
                 };
@@ -239,7 +245,6 @@ export function registerJournalAutosave() {
         const state = editors.get(form);
         const forget = () => {
             if (!form || event.detail.preserveJournal) return;
-            clearTimeout(state?.statusTimer);
             editors.delete(form);
             dismissNotice(`autosave-${form.dataset.autosaveUrl}`);
         };
