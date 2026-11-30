@@ -529,10 +529,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#authentication" class="md-nav__link">
+  <a href="#remote-access" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Authentication
+        Remote Access
       
     </span>
   </a>
@@ -540,10 +540,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#remote-access" class="md-nav__link">
+  <a href="#authentication" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Remote Access
+        Authentication
       
     </span>
   </a>
@@ -743,34 +743,6 @@
     
   
     Remote Access
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../configuration/data-and-backups/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Data and Backups
   
 
     
@@ -1111,10 +1083,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#authentication" class="md-nav__link">
+  <a href="#remote-access" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Authentication
+        Remote Access
       
     </span>
   </a>
@@ -1122,10 +1094,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#remote-access" class="md-nav__link">
+  <a href="#authentication" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Remote Access
+        Authentication
       
     </span>
   </a>
@@ -1153,63 +1125,47 @@
 
 
 <h1 id="setup-for-docker">Setup for Docker<a class="headerlink" href="#setup-for-docker" title="Permanent link">#</a></h1>
-<blockquote>
-<p><strong>New to Docker?</strong> If you have not used Docker before and plan to run the app on your personal computer, check the native Windows, Mac or Linux guides instead.</p>
-</blockquote>
 <ol>
+<li>Install <a href="https://git-scm.com/install">Git</a> and <a href="https://docs.docker.com/compose/install/">Docker with Compose</a>, then start Docker.</li>
 <li>
-<p>Clone the repository:</p>
-<div class="highlight"><pre><span></span><code>```sh
-git clone https://github.com/mihail-pop/world-journal.git
-cd world-journal
-```
+<p>Clone the repository and enter the project folder.</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/mihail-pop/world-journal.git
+<span class="nb">cd</span><span class="w"> </span>world-journal
 </code></pre></div>
 </li>
 <li>
-<p>Open <code>docker-compose.yml</code> in a text editor. Uncomment and update the <code>TZ</code> variable with your timezone.</p>
-<div class="highlight"><pre><span></span><code>```yaml
-environment:
-    - TZ=Europe/Bucharest
-```
-
-Use an IANA timezone such as `Europe/London`, `Europe/Bucharest` or `America/New_York`. If it is omitted, World Journal uses UTC.
-</code></pre></div>
+<p>In <code>docker-compose.yml</code>, uncomment <code>TZ</code> and set it to your timezone, for example <code>TZ=Europe/London</code>. If left unset, the app uses UTC.</p>
 </li>
 <li>
-<p>Build and start the app:</p>
-<div class="highlight"><pre><span></span><code>```sh
-docker compose up -d --build
-```
+<p>Start World Journal.</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
 </code></pre></div>
 </li>
 <li>
 <p>Open <a href="http://localhost:8091">http://localhost:8091</a>.</p>
 </li>
 </ol>
-<p>World Journal uses port <code>8091</code> on the host so it can run next to Media Journal, which uses <code>8090</code>. The container still listens on port <code>8000</code> internally.</p>
-<p>Personal data is stored in <code>runtime/</code> and uploaded images in <code>media/</code>. Both folders remain on the host when the container is replaced.</p>
+<p>Your database (<code>database/db.sqlite3</code>) and media files (<code>media/</code>) stay in the project folder when you replace the container.</p>
+<p>If port <code>8091</code> is taken, change the first number in <code>8091:8000</code> in <code>docker-compose.yml</code> and use that port in your browser.</p>
 <h2 id="updating">Updating<a class="headerlink" href="#updating" title="Permanent link">#</a></h2>
-<p>From the project folder run:</p>
-<div class="highlight"><pre><span></span><code>git<span class="w"> </span>pull
-docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--build
+<p>Run this from the project folder.</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--pull<span class="w"> </span>always
 </code></pre></div>
-<p>The container applies migrations, creates the database cache table and collects static files before Waitress starts.</p>
-<h2 id="authentication">Authentication<a class="headerlink" href="#authentication" title="Permanent link">#</a></h2>
-<p>If you expose the app outside a trusted local network, enable authentication by uncommenting this line in <code>docker-compose.yml</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">environment</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">REQUIRE_LOGIN=True</span>
-</code></pre></div>
-<p>Create the administrator account used to log in:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>world-journal<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>createsuperuser
-</code></pre></div>
-<p><a class="md-button" href="../../configuration/authentication/" style="margin: 0 auto; display: block; width: fit-content;">Read the Authentication Guide</a></p>
 <h2 id="remote-access">Remote Access<a class="headerlink" href="#remote-access" title="Permanent link">#</a></h2>
-<p>For a custom domain, also set a unique <code>SECRET_KEY</code> and add the HTTPS origin:</p>
+<p>If you plan to use a tool like Cloudflare Tunnels to access the app remotely, you need to whitelist your domain name.</p>
+<p>Open <code>docker-compose.yml</code>, uncomment <code>CSRF_TRUSTED_ORIGINS</code> and add your remote URL.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">environment</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SECRET_KEY=replace-this-with-a-long-random-value</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CSRF_TRUSTED_ORIGINS=https://your-domain.com</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CSRF_TRUSTED_ORIGINS=https://your-domain.com</span>
 </code></pre></div>
-<p><a class="md-button" href="../../configuration/remote-access/" style="margin: 0 auto; display: block; width: fit-content;">Read the Remote Access Guide</a></p>
+<p>If you have multiple domains, separate their URLs with commas.</p>
+<hr />
+<h2 id="authentication">Authentication<a class="headerlink" href="#authentication" title="Permanent link">#</a></h2>
+<p>If you expose the app to the internet, it is highly recommended to turn on authentication. You can enable it by uncommenting <code>REQUIRE_LOGIN=True</code> in <code>docker-compose.yml</code>.</p>
+<p>Set a unique, random <code>SECRET_KEY</code> in <code>docker-compose.yml</code> before exposing the app to the internet.</p>
+<p>To log in, you will also need to create an administrator account (superuser).</p>
+<div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+<p><a class="md-button" href="../../configuration/authentication/">Read the Authentication Guide</a></p>
+</div>
 
 
 
@@ -1276,6 +1232,8 @@ docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> 
     
     
       <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/screenshot-viewer.js"></script>
       
     
   </body>

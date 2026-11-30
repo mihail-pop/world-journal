@@ -18,7 +18,7 @@
         <link rel="prev" href="../authentication/">
       
       
-        <link rel="next" href="../data-and-backups/">
+        <link rel="next" href="../../app-guide/how-to-use/">
       
       
         
@@ -661,8 +661,6 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
-        
-      
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
           
@@ -705,8 +703,6 @@
   
   
   
-    
-  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -715,35 +711,69 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#option-1-private-access-with-tailscale" class="md-nav__link">
+  <a href="#remote-access" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Option 1: Private Access with Tailscale
+        Remote Access
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Remote Access">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#option-1-tailscale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option 1: Tailscale
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Option 1: Tailscale">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#https-with-tailscale-serve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTPS with Tailscale Serve
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#option-2-public-access-with-a-tunnel" class="md-nav__link">
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-2-cloudflare-tunnel" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Option 2: Public Access with a Tunnel
+        Option 2: Cloudflare Tunnel
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#configuring-a-domain" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#configuring-the-app-for-a-domain" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Configuring a Domain
+        Configuring the App for a Domain
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -751,34 +781,6 @@
   
 </nav>
       
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../data-and-backups/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Data and Backups
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -1090,8 +1092,6 @@
   
   
   
-    
-  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -1100,35 +1100,69 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#option-1-private-access-with-tailscale" class="md-nav__link">
+  <a href="#remote-access" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Option 1: Private Access with Tailscale
+        Remote Access
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Remote Access">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#option-1-tailscale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Option 1: Tailscale
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Option 1: Tailscale">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#https-with-tailscale-serve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTPS with Tailscale Serve
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#option-2-public-access-with-a-tunnel" class="md-nav__link">
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#option-2-cloudflare-tunnel" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Option 2: Public Access with a Tunnel
+        Option 2: Cloudflare Tunnel
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#configuring-a-domain" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#configuring-the-app-for-a-domain" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Configuring a Domain
+        Configuring the App for a Domain
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1152,72 +1186,90 @@
   
 
 
-<h1 id="remote-access">Remote Access<a class="headerlink" href="#remote-access" title="Permanent link">#</a></h1>
-<p>To access World Journal away from home, you have two main options.</p>
-<h2 id="option-1-private-access-with-tailscale">Option 1: Private Access with Tailscale<a class="headerlink" href="#option-1-private-access-with-tailscale" title="Permanent link">#</a></h2>
-<p><a href="https://tailscale.com/">Tailscale</a> creates an encrypted private connection between your devices. Install it on the machine running World Journal and on each device that needs access.</p>
-<ul>
-<li><strong>Pros:</strong> Private, simple and does not require opening a public port.</li>
-<li><strong>Cons:</strong> Tailscale must be installed on every device.</li>
-</ul>
-<p>Authentication is still recommended if more than one person or device can reach the server.</p>
-<h2 id="option-2-public-access-with-a-tunnel">Option 2: Public Access with a Tunnel<a class="headerlink" href="#option-2-public-access-with-a-tunnel" title="Permanent link">#</a></h2>
-<p>A service such as <a href="https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/get-started/create-local-tunnel/">Cloudflare Tunnel</a> can expose the app through an HTTPS domain without forwarding a router port.</p>
-<p>Before doing this:</p>
+  <h1>Remote Access</h1>
+
+<h2 id="remote-access">Remote Access<a class="headerlink" href="#remote-access" title="Permanent link">#</a></h2>
+<p>Use Tailscale for private access or a Cloudflare Tunnel to reach World Journal through a public URL.</p>
+<hr />
+<h3 id="option-1-tailscale">Option 1: Tailscale<a class="headerlink" href="#option-1-tailscale" title="Permanent link">#</a></h3>
+<p>Install <a href="https://tailscale.com/">Tailscale</a> on the machine running World Journal and on each device you want to use. It connects your devices through an encrypted network and is free for personal use. You can use it without buying a domain or exposing the app to the internet.</p>
+<p>If you use Private DNS on Android (such as AdGuard DNS) and the Tailscale address fails to resolve, try turning off Private DNS.</p>
+<h4 id="https-with-tailscale-serve">HTTPS with Tailscale Serve<a class="headerlink" href="#https-with-tailscale-serve" title="Permanent link">#</a></h4>
+<p>Use <a href="https://tailscale.com/docs/reference/tailscale-cli/serve">Tailscale Serve</a> for a private HTTPS address.</p>
 <ol>
-<li>enable <a href="../authentication/">Authentication</a>;</li>
-<li>set a unique <code>SECRET_KEY</code>;</li>
-<li>configure <code>CSRF_TRUSTED_ORIGINS</code> with the public HTTPS address;</li>
-<li>use Waitress rather than Django's development server.</li>
+<li>Start World Journal and open a terminal on the machine running it.</li>
+<li>
+<p>Run the command below. Replace <code>8091</code> if you chose a different port, including during Windows setup. If Tailscale asks you to enable HTTPS, follow the link it provides.</p>
+<div class="highlight"><pre><span></span><code>tailscale<span class="w"> </span>serve<span class="w"> </span>--bg<span class="w"> </span>http://127.0.0.1:8091
+</code></pre></div>
+</li>
+<li>
+<p>Copy the HTTPS address printed by Tailscale, such as <code>https://your-device.your-tailnet.ts.net</code>. Add it to <code>CSRF_TRUSTED_ORIGINS</code> using the steps below, then restart World Journal.</p>
+</li>
+<li>Open the address on your phone while connected to Tailscale.</li>
 </ol>
-<h2 id="configuring-a-domain">Configuring a Domain<a class="headerlink" href="#configuring-a-domain" title="Permanent link">#</a></h2>
-<p><code>CSRF_TRUSTED_ORIGINS</code> accepts one or more comma-separated origins. Include the <code>https://</code> prefix.</p>
+<p>The <code>--bg</code> option keeps Serve configured across reboots. To turn it off, run this command.</p>
+<div class="highlight"><pre><span></span><code>tailscale<span class="w"> </span>serve<span class="w"> </span>--https<span class="o">=</span><span class="m">443</span><span class="w"> </span>off
+</code></pre></div>
+<hr />
+<h3 id="option-2-cloudflare-tunnel">Option 2: Cloudflare Tunnel<a class="headerlink" href="#option-2-cloudflare-tunnel" title="Permanent link">#</a></h3>
+<p>A Cloudflare Tunnel connects World Journal to a public URL that you can open in a browser. You’ll need a domain set up in Cloudflare and <code>cloudflared</code> on the machine running the app. <a href="https://developers.cloudflare.com/tunnel/get-started/">Cloudflare Tunnel setup guide</a></p>
+<p>Registrars such as <a href="https://porkbun.com/products/domains">Porkbun</a> sometimes offer domains for around $1–$2 for the first year. Check whether a free subdomain service works with Cloudflare before using it.</p>
+<p>Before making the app public, enable <a href="../authentication/">authentication</a> and configure your HTTPS address below.</p>
+<hr />
+<h3 id="configuring-the-app-for-a-domain">Configuring the App for a Domain<a class="headerlink" href="#configuring-the-app-for-a-domain" title="Permanent link">#</a></h3>
+<p>An HTTPS proxy can cause CSRF errors when you sign in or save changes. Set <code>CSRF_TRUSTED_ORIGINS</code> to the address you open in your browser. Include <code>https://</code> and any non-default port, and omit the trailing slash and page path. Separate multiple origins with commas.</p>
+<p>For a public Docker or manual install, also set <code>SECRET_KEY</code> alongside <code>CSRF_TRUSTED_ORIGINS</code> to a long random value. The Windows installer generates its own key. <a href="https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/#secret-key">Django’s secret key guidance</a></p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Docker</label><label for="__tabbed_1_2">Windows</label><label for="__tabbed_1_3">Mac</label><label for="__tabbed_1_4">Linux</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
+<p>In <code>docker-compose.yml</code>, uncomment <code>CSRF_TRUSTED_ORIGINS</code> under <code>environment</code> and enter your HTTPS origin.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">environment</span><span class="p">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">REQUIRE_LOGIN=True</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SECRET_KEY=replace-this-with-a-long-random-value</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">CSRF_TRUSTED_ORIGINS=https://your-domain.com</span>
 </code></pre></div>
+<p>Apply the change.</p>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<p><strong>PowerShell:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="nv">$env:REQUIRE_LOGIN</span><span class="p">=</span><span class="s2">&quot;True&quot;</span>
-<span class="nv">$env:SECRET_KEY</span><span class="p">=</span><span class="s2">&quot;replace-this-with-a-long-random-value&quot;</span>
-<span class="nv">$env:CSRF_TRUSTED_ORIGINS</span><span class="p">=</span><span class="s2">&quot;https://your-domain.com&quot;</span>
-<span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">waitress</span> <span class="p">-</span><span class="n">-listen</span><span class="p">=</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">:</span><span class="n">8000</span> <span class="p">-</span><span class="n">-threads</span><span class="p">=</span><span class="n">8</span> <span class="n">config</span><span class="p">.</span><span class="n">wsgi</span><span class="p">:</span><span class="n">application</span>
+<p><strong>Windows installer</strong></p>
+<p>In your installation folder, set <code>csrf_trusted_origins</code> in <code>config.json</code> to your HTTPS origin. Select <strong>Stop World Journal</strong> in the Start menu, then open <strong>World Journal</strong> again.</p>
+<p><strong>Manual setup</strong></p>
+<p>Set this in PowerShell, then start the app from the same window.</p>
+<div class="highlight"><pre><span></span><code><span class="nv">$env:CSRF_TRUSTED_ORIGINS</span> <span class="p">=</span> <span class="s2">&quot;https://your-domain.com&quot;</span>
 </code></pre></div>
-<p><strong>Command Prompt or a <code>.bat</code> file:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="k">set</span> <span class="nv">REQUIRE_LOGIN</span><span class="p">=</span>True
-<span class="k">set</span> <span class="nv">SECRET_KEY</span><span class="p">=</span>replace-this-with-a-long-random-value
-<span class="k">set</span> <span class="nv">CSRF_TRUSTED_ORIGINS</span><span class="p">=</span>https://your-domain.com
-.venv\Scripts\python.exe -m waitress --listen=0.0.0.0:8000 --threads=8 config.wsgi:application
+<p>For Command Prompt or <code>run_world_journal.bat</code>, put this before the command that starts the app.</p>
+<div class="highlight"><pre><span></span><code><span class="k">set</span> <span class="s2">&quot;CSRF_TRUSTED_ORIGINS=https://your-domain.com&quot;</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">REQUIRE_LOGIN</span><span class="o">=</span>True
-<span class="nb">export</span><span class="w"> </span><span class="nv">SECRET_KEY</span><span class="o">=</span>replace-this-with-a-long-random-value
-<span class="nb">export</span><span class="w"> </span><span class="nv">CSRF_TRUSTED_ORIGINS</span><span class="o">=</span>https://your-domain.com
-.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>waitress<span class="w"> </span>--listen<span class="o">=</span><span class="m">0</span>.0.0.0:8000<span class="w"> </span>--threads<span class="o">=</span><span class="m">8</span><span class="w"> </span>config.wsgi:application
+<p><strong>Automatic startup</strong></p>
+<p>Add this to the existing <code>EnvironmentVariables</code> dictionary in <code>com.worldjournal.plist</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">&lt;key&gt;</span>CSRF_TRUSTED_ORIGINS<span class="nt">&lt;/key&gt;</span>
+<span class="nt">&lt;string&gt;</span>https://your-domain.com<span class="nt">&lt;/string&gt;</span>
+</code></pre></div>
+<p>Reload the LaunchAgent using the <a href="../../setup/mac/#start-at-sign-in">sign-in commands</a>. For a LaunchDaemon, edit the project copy of the plist and use the <a href="../../setup/mac/#start-before-sign-in">boot commands</a> to stop and reinstall it.</p>
+<p><strong>Manual setup</strong></p>
+<p>Set this in Terminal, then start the app from the same window.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">CSRF_TRUSTED_ORIGINS</span><span class="o">=</span>https://your-domain.com
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<p>Add the variables to the systemd service:</p>
-<div class="highlight"><pre><span></span><code><span class="na">Environment</span><span class="o">=</span><span class="s">&quot;REQUIRE_LOGIN=True&quot;</span>
-<span class="na">Environment</span><span class="o">=</span><span class="s">&quot;SECRET_KEY=replace-this-with-a-long-random-value&quot;</span>
-<span class="na">Environment</span><span class="o">=</span><span class="s">&quot;CSRF_TRUSTED_ORIGINS=https://your-domain.com&quot;</span>
+<p><strong>Automatic startup</strong></p>
+<p>Add this under <code>[Service]</code> in <code>/etc/systemd/system/worldjournal.service</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="na">Environment</span><span class="o">=</span><span class="s">&quot;CSRF_TRUSTED_ORIGINS=https://your-domain.com&quot;</span>
 </code></pre></div>
-<p>Then restart it:</p>
+<p>Reload the configuration and restart the service.</p>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload
 sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>worldjournal
 </code></pre></div>
+<p><strong>Manual setup</strong></p>
+<p>Set this in your terminal, then start the app from the same window.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">CSRF_TRUSTED_ORIGINS</span><span class="o">=</span>https://your-domain.com
+</code></pre></div>
 </div>
 </div>
 </div>
-<p>World Journal does not provide HTTPS itself. The tunnel or reverse proxy must terminate HTTPS before forwarding requests to Waitress.</p>
 
 
 
@@ -1284,6 +1336,8 @@ sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class=
     
     
       <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/screenshot-viewer.js"></script>
       
     
   </body>

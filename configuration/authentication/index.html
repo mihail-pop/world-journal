@@ -633,8 +633,6 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
-        
-      
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
           
@@ -677,8 +675,6 @@
   
   
   
-    
-  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -687,6 +683,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authentication
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Authentication">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#step-1-create-an-account" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -696,8 +704,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#step-2-enable-the-login-screen" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -705,6 +713,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -732,34 +745,6 @@
     
   
     Remote Access
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../data-and-backups/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Data and Backups
   
 
     
@@ -1079,8 +1064,6 @@
   
   
   
-    
-  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -1089,6 +1072,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Authentication
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Authentication">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#step-1-create-an-account" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1098,8 +1093,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#step-2-enable-the-login-screen" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1107,6 +1102,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1130,75 +1130,103 @@
   
 
 
-<h1 id="authentication">Authentication<a class="headerlink" href="#authentication" title="Permanent link">#</a></h1>
-<p>By default World Journal does not require a login. This is convenient for local use on one computer or a trusted home network.</p>
-<p>If you expose the app to the internet, enable the whole-app login gate. It protects every app page and uploaded journal image. There is no registration page. You create the administrator account yourself in the terminal.</p>
-<p>The data is still shared. Authentication controls who can enter the app, but it does not create separate journals for different accounts.</p>
-<h2 id="step-1-create-an-account">Step 1: Create an Account<a class="headerlink" href="#step-1-create-an-account" title="Permanent link">#</a></h2>
+  <h1>Authentication</h1>
+
+<h2 id="authentication">Authentication<a class="headerlink" href="#authentication" title="Permanent link">#</a></h2>
+<p>World Journal opens without a login by default.</p>
+<p>If you expose World Journal to the internet through a reverse proxy or Cloudflare Tunnel, you should enable authentication. A login will then be required to access the app, including uploaded journal images.</p>
+<hr />
+<h3 id="step-1-create-an-account">Step 1: Create an Account<a class="headerlink" href="#step-1-create-an-account" title="Permanent link">#</a></h3>
+<p>Create an administrator account (superuser) before enabling login. Choose a username and password. The email address is optional.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Docker</label><label for="__tabbed_1_2">Windows</label><label for="__tabbed_1_3">Mac</label><label for="__tabbed_1_4">Linux</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>world-journal<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>createsuperuser
+<p>From the folder containing <code>docker-compose.yml</code>, run this while the app is running.</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>world-journal<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>createsuperuser
 </code></pre></div>
 </div>
 <div class="tabbed-block">
+<p><strong>Windows installer</strong></p>
+<p>Open PowerShell in your installation folder, usually <code>%USERPROFILE%\WorldJournal</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="nv">$journalRoot</span> <span class="p">=</span> <span class="p">(</span><span class="nb">Get-Location</span><span class="p">).</span><span class="n">Path</span>
+<span class="nv">$journalState</span> <span class="p">=</span> <span class="nb">Get-Content</span> <span class="n">-LiteralPath</span> <span class="p">.\</span><span class="nb">install-state</span><span class="p">.</span><span class="n">json</span> <span class="n">-Raw</span> <span class="p">|</span> <span class="nb">ConvertFrom-Json</span>
+<span class="nv">$journalRelease</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$journalRoot</span> <span class="p">(</span><span class="s2">&quot;releases\&quot;</span> <span class="p">+</span> <span class="nv">$journalState</span><span class="p">.</span><span class="n">active_release</span><span class="p">)</span>
+<span class="nv">$env:DJANGO_SETTINGS_MODULE</span> <span class="p">=</span> <span class="s2">&quot;installed_settings&quot;</span>
+<span class="nv">$env:WORLD_JOURNAL_INSTALL_ROOT</span> <span class="p">=</span> <span class="nv">$journalRoot</span>
+<span class="nv">$env:WORLD_JOURNAL_STATIC_ROOT</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$journalRelease</span> <span class="s2">&quot;staticfiles&quot;</span>
+<span class="nv">$env:PYTHONPATH</span> <span class="p">=</span> <span class="s2">&quot;$journalRoot\support;$journalRelease\application&quot;</span>
+<span class="p">&amp;</span> <span class="s2">&quot;$journalRelease\env\Scripts\python.exe&quot;</span> <span class="s2">&quot;$journalRelease\application\manage.py&quot;</span> <span class="n">createsuperuser</span>
+</code></pre></div>
+<p>Close this PowerShell window when you finish.</p>
+<p><strong>Manual setup</strong></p>
+<p>Run this in PowerShell from the project folder.</p>
 <div class="highlight"><pre><span></span><code><span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">manage</span><span class="p">.</span><span class="n">py</span> <span class="n">createsuperuser</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
+<p>Run this from the project folder.</p>
 <div class="highlight"><pre><span></span><code>.venv/bin/python<span class="w"> </span>manage.py<span class="w"> </span>createsuperuser
 </code></pre></div>
 </div>
 <div class="tabbed-block">
+<p>Run this from the project folder.</p>
 <div class="highlight"><pre><span></span><code>.venv/bin/python<span class="w"> </span>manage.py<span class="w"> </span>createsuperuser
 </code></pre></div>
 </div>
 </div>
 </div>
-<p>Django asks for a username, optional email and password. Nothing appears while the password is being typed.</p>
-<h2 id="step-2-enable-the-login-screen">Step 2: Enable the Login Screen<a class="headerlink" href="#step-2-enable-the-login-screen" title="Permanent link">#</a></h2>
-<p>Start the app with <code>REQUIRE_LOGIN=True</code>.</p>
+<hr />
+<h3 id="step-2-enable-the-login-screen">Step 2: Enable the Login Screen<a class="headerlink" href="#step-2-enable-the-login-screen" title="Permanent link">#</a></h3>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:4"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><input id="__tabbed_2_4" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Docker</label><label for="__tabbed_2_2">Windows</label><label for="__tabbed_2_3">Mac</label><label for="__tabbed_2_4">Linux</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>Uncomment the variable in <code>docker-compose.yml</code>:</p>
+<p>In <code>docker-compose.yml</code>, uncomment <code>REQUIRE_LOGIN=True</code> under <code>environment</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">environment</span><span class="p">:</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">REQUIRE_LOGIN=True</span>
 </code></pre></div>
-<p>Restart the container:</p>
+<p>Apply the change.</p>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<p><strong>PowerShell:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="nv">$env:REQUIRE_LOGIN</span><span class="p">=</span><span class="s2">&quot;True&quot;</span>
-<span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">manage</span><span class="p">.</span><span class="n">py</span> <span class="n">runserver</span> <span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">:</span><span class="n">8000</span> <span class="p">-</span><span class="n">-noreload</span>
+<p><strong>Windows installer</strong></p>
+<p>In your installation folder, set <code>require_login</code> to <code>true</code> in <code>config.json</code>. Select <strong>Stop World Journal</strong> in the Start menu, then open <strong>World Journal</strong> again.</p>
+<p><strong>Manual setup</strong></p>
+<p>Set this in PowerShell, then start the app from the same window.</p>
+<div class="highlight"><pre><span></span><code><span class="nv">$env:REQUIRE_LOGIN</span> <span class="p">=</span> <span class="s2">&quot;True&quot;</span>
 </code></pre></div>
-<p><strong>Command Prompt or a <code>.bat</code> file:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="k">set</span> <span class="nv">REQUIRE_LOGIN</span><span class="p">=</span>True
-.venv\Scripts\python.exe manage.py runserver 0.0.0.0:8000 --noreload
+<p>For Command Prompt or <code>run_world_journal.bat</code>, put this before the command that starts the app.</p>
+<div class="highlight"><pre><span></span><code><span class="k">set</span> <span class="s2">&quot;REQUIRE_LOGIN=True&quot;</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">REQUIRE_LOGIN</span><span class="o">=</span>True
-.venv/bin/python<span class="w"> </span>manage.py<span class="w"> </span>runserver<span class="w"> </span><span class="m">0</span>.0.0.0:8000<span class="w"> </span>--noreload
-</code></pre></div>
-<p>For a LaunchAgent, add it to <code>EnvironmentVariables</code>:</p>
+<p><strong>Automatic startup</strong></p>
+<p>Add this to the existing <code>EnvironmentVariables</code> dictionary in <code>com.worldjournal.plist</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">&lt;key&gt;</span>REQUIRE_LOGIN<span class="nt">&lt;/key&gt;</span>
 <span class="nt">&lt;string&gt;</span>True<span class="nt">&lt;/string&gt;</span>
 </code></pre></div>
+<p>Reload the LaunchAgent using the <a href="../../setup/mac/#start-at-sign-in">sign-in commands</a>. For a LaunchDaemon, edit the project copy of the plist and use the <a href="../../setup/mac/#start-before-sign-in">boot commands</a> to stop and reinstall it.</p>
+<p><strong>Manual setup</strong></p>
+<p>Set this in Terminal, then start the app from the same window.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">REQUIRE_LOGIN</span><span class="o">=</span>True
+</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">REQUIRE_LOGIN</span><span class="o">=</span>True
-.venv/bin/python<span class="w"> </span>manage.py<span class="w"> </span>runserver<span class="w"> </span><span class="m">0</span>.0.0.0:8000<span class="w"> </span>--noreload
-</code></pre></div>
-<p>For systemd, add it under <code>[Service]</code>:</p>
+<p><strong>Automatic startup</strong></p>
+<p>Add this under <code>[Service]</code> in <code>/etc/systemd/system/worldjournal.service</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="na">Environment</span><span class="o">=</span><span class="s">&quot;REQUIRE_LOGIN=True&quot;</span>
 </code></pre></div>
+<p>Reload the configuration and restart the service.</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload
+sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>worldjournal
+</code></pre></div>
+<p><strong>Manual setup</strong></p>
+<p>Set this in your terminal, then start the app from the same window.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">REQUIRE_LOGIN</span><span class="o">=</span>True
+</code></pre></div>
 </div>
 </div>
 </div>
-<p>When the setting is enabled, unauthenticated requests are redirected to <code>/login/</code>. Log out from the persistent header. When the setting is disabled, the login route returns to the Map and the app works without an account.</p>
 
 
 
@@ -1265,6 +1293,8 @@
     
     
       <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/screenshot-viewer.js"></script>
       
     
   </body>

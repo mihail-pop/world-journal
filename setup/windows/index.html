@@ -546,6 +546,29 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#windows-installer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows Installer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manual-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manual Setup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Manual Setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#access-from-other-devices" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -555,37 +578,31 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#run-automatically-on-startup" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#start-automatically" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Run Automatically on Startup
+        Start Automatically
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#run-automatically-on-boot" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#updating-a-manual-install" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Run Automatically on Boot
+        Updating a Manual Install
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#updating" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Updating
-      
-    </span>
-  </a>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -754,34 +771,6 @@
     
   
     Remote Access
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../configuration/data-and-backups/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Data and Backups
   
 
     
@@ -1111,6 +1100,29 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#windows-installer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows Installer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#manual-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Manual Setup
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Manual Setup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#access-from-other-devices" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1120,37 +1132,31 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#run-automatically-on-startup" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#start-automatically" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Run Automatically on Startup
+        Start Automatically
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#run-automatically-on-boot" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#updating-a-manual-install" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Run Automatically on Boot
+        Updating a Manual Install
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#updating" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Updating
-      
-    </span>
-  </a>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1175,98 +1181,60 @@
 
 
 <h1 id="setup-for-windows">Setup for Windows<a class="headerlink" href="#setup-for-windows" title="Permanent link">#</a></h1>
+<h2 id="windows-installer">Windows Installer<a class="headerlink" href="#windows-installer" title="Permanent link">#</a></h2>
+<p>For Windows 11, use the <a href="https://github.com/mihail-pop/world-journal/releases/latest/download/WorldJournalSetup.exe">Windows Installer</a>. Setup installs Python and the app's dependencies. You can choose a port, allow access from other devices on your network and start the app manually, at sign-in or before sign-in. Starting before sign-in or allowing network access may ask for administrator approval.</p>
+<p>Open <strong>World Journal</strong> from the Start menu or the optional desktop shortcut. This starts the app and opens it in your browser.</p>
+<p>Use <strong>Update World Journal</strong> in the Start menu to update and <strong>Stop World Journal</strong> to stop the app. Updates keep your library, and uninstalling lets you choose whether to keep it.</p>
+<h2 id="manual-setup">Manual Setup<a class="headerlink" href="#manual-setup" title="Permanent link">#</a></h2>
 <ol>
+<li>Install <a href="https://www.python.org/downloads/windows/">Python 3.13</a> and enable <strong>Add Python to PATH</strong> during setup. Install <a href="https://git-scm.com/install/windows">Git for Windows</a>.</li>
 <li>
-<p>Download and install <a href="https://www.python.org/downloads/">Python 3.13</a>. During installation enable <strong>Add Python to PATH</strong>.</p>
-</li>
-<li>
-<p>Install <a href="https://git-scm.com/install/windows">Git for Windows</a>, then open PowerShell in the folder where you want the app installed.</p>
-</li>
-<li>
-<p>Clone the repository and enter the project folder:</p>
+<p>Open PowerShell in the folder where you want to keep the app, then run these commands.</p>
 <div class="highlight"><pre><span></span><code><span class="n">git</span> <span class="n">clone</span> <span class="n">https</span><span class="p">://</span><span class="n">github</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">mihail-pop</span><span class="p">/</span><span class="n">world-journal</span><span class="p">.</span><span class="n">git</span>
 <span class="nb">cd </span><span class="n">world-journal</span>
+<span class="n">python</span> <span class="n">-m</span> <span class="n">venv</span> <span class="p">.</span><span class="n">venv</span>
 </code></pre></div>
 </li>
 <li>
-<p>Create the virtual environment:</p>
-<div class="highlight"><pre><span></span><code><span class="n">python</span> <span class="n">-m</span> <span class="n">venv</span> <span class="p">.</span><span class="n">venv</span>
-</code></pre></div>
-</li>
-<li>
-<p>Install the dependencies:</p>
+<p>Install the dependencies, set up the database and collect static files.</p>
 <div class="highlight"><pre><span></span><code><span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">-r</span> <span class="n">requirements</span><span class="p">.</span><span class="n">txt</span>
-</code></pre></div>
-</li>
-<li>
-<p>Create the database and news cache table:</p>
-<div class="highlight"><pre><span></span><code><span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">manage</span><span class="p">.</span><span class="n">py</span> <span class="n">migrate</span>
+<span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">manage</span><span class="p">.</span><span class="n">py</span> <span class="n">migrate</span>
 <span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">manage</span><span class="p">.</span><span class="n">py</span> <span class="n">createcachetable</span> <span class="n">world_journal_cache</span>
+<span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">manage</span><span class="p">.</span><span class="n">py</span> <span class="n">collectstatic</span> <span class="p">-</span><span class="n">-noinput</span>
 </code></pre></div>
 </li>
 <li>
-<p>Collect the static files used by both runserver and Waitress:</p>
-<div class="highlight"><pre><span></span><code><span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">manage</span><span class="p">.</span><span class="n">py</span> <span class="n">collectstatic</span> <span class="p">-</span><span class="n">-noinput</span>
+<p>Start World Journal.</p>
+<div class="highlight"><pre><span></span><code><span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">waitress</span> <span class="p">-</span><span class="n">-listen</span><span class="p">=</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">:</span><span class="n">8091</span> <span class="p">-</span><span class="n">-threads</span><span class="p">=</span><span class="n">8</span> <span class="n">config</span><span class="p">.</span><span class="n">wsgi</span><span class="p">:</span><span class="n">application</span>
 </code></pre></div>
 </li>
 <li>
-<p>Set your timezone for this terminal. Replace the example with your IANA timezone:</p>
-<div class="highlight"><pre><span></span><code><span class="nv">$env:TZ</span><span class="p">=</span><span class="s2">&quot;Europe/Bucharest&quot;</span>
-</code></pre></div>
-</li>
-<li>
-<p>Start World Journal with Django:</p>
-<div class="highlight"><pre><span></span><code><span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">manage</span><span class="p">.</span><span class="n">py</span> <span class="n">runserver</span> <span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">:</span><span class="n">8000</span> <span class="p">-</span><span class="n">-noreload</span>
-</code></pre></div>
-<p>Or use Waitress for a machine that will keep the app running:</p>
-<div class="highlight"><pre><span></span><code><span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">waitress</span> <span class="p">-</span><span class="n">-listen</span><span class="p">=</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">:</span><span class="n">8000</span> <span class="p">-</span><span class="n">-threads</span><span class="p">=</span><span class="n">8</span> <span class="n">config</span><span class="p">.</span><span class="n">wsgi</span><span class="p">:</span><span class="n">application</span>
-</code></pre></div>
-</li>
-<li>
-<p>Open <a href="http://localhost:8000">http://localhost:8000</a>.</p>
+<p>Open <a href="http://localhost:8091">http://localhost:8091</a>. To stop the app, press <code>Ctrl+C</code> in PowerShell.</p>
 </li>
 </ol>
-<p>The terminal window must remain open while the app is running. Press <code>Ctrl+C</code> in that terminal when you want to stop it.</p>
-<h2 id="access-from-other-devices">Access from Other Devices<a class="headerlink" href="#access-from-other-devices" title="Permanent link">#</a></h2>
-<p>Run <code>ipconfig</code> and find the host computer's IPv4 address. A device on the same trusted network can then open an address such as <code>http://192.168.1.15:8000</code>.</p>
-<p>Everyone who can reach the server can access the shared app unless <a href="../../configuration/authentication/">Authentication</a> is enabled.</p>
-<h2 id="run-automatically-on-startup">Run Automatically on Startup<a class="headerlink" href="#run-automatically-on-startup" title="Permanent link">#</a></h2>
-<p>Create <code>run_world_journal.bat</code> in the project folder and update the path:</p>
+<h3 id="access-from-other-devices">Access from Other Devices<a class="headerlink" href="#access-from-other-devices" title="Permanent link">#</a></h3>
+<p>Run <code>ipconfig</code> and find your computer's IPv4 address. On a device on the same network, open an address like <code>http://192.168.1.15:8091</code>. If Windows Firewall prompts you, allow access on your private network.</p>
+<h3 id="start-automatically">Start Automatically<a class="headerlink" href="#start-automatically" title="Permanent link">#</a></h3>
+<p>For a manual install, save this as <code>run_world_journal.bat</code> in the project folder and choose one of the startup options below.</p>
 <div class="highlight"><pre><span></span><code><span class="p">@</span><span class="k">echo</span> off
-<span class="k">cd</span> /d <span class="s2">&quot;C:\path\to\world-journal&quot;</span>
-<span class="k">set</span> <span class="nv">TZ</span><span class="p">=</span>Europe/Bucharest
-<span class="k">set</span> <span class="nv">PY</span><span class="p">=</span>.venv\Scripts\python.exe
-<span class="nv">%PY%</span> manage.py migrate
-<span class="nv">%PY%</span> manage.py createcachetable world_journal_cache
-<span class="nv">%PY%</span> manage.py collectstatic --noinput
-<span class="nv">%PY%</span> -m waitress --listen=0.0.0.0:8000 --threads=8 config.wsgi:application
+<span class="k">cd</span> /d <span class="s2">&quot;</span><span class="nv">%~dp0</span><span class="s2">&quot;</span> <span class="p">||</span> <span class="k">exit</span> /b 1
+<span class="s2">&quot;.\.venv\Scripts\python.exe&quot;</span> -m waitress --listen=0.0.0.0:8091 --threads=8 config.wsgi:application
 </code></pre></div>
-<p>Press <code>Win+R</code>, enter <code>shell:startup</code> and create a <code>world_journal.vbs</code> file there:</p>
-<div class="highlight"><pre><span></span><code>Set WshShell = CreateObject(&quot;WScript.Shell&quot;)
-WshShell.Run &quot;&quot;&quot;C:\path\to\world-journal\run_world_journal.bat&quot;&quot;&quot;, 0
-Set WshShell = Nothing
-</code></pre></div>
-<p>This starts the app after you log into Windows without leaving a terminal window open.</p>
-<h2 id="run-automatically-on-boot">Run Automatically on Boot<a class="headerlink" href="#run-automatically-on-boot" title="Permanent link">#</a></h2>
-<p>To start World Journal before login, install the batch file as a Windows service with a service manager such as NSSM:</p>
-<div class="highlight"><pre><span></span><code><span class="n">winget</span> <span class="n">install</span> <span class="n">nssm</span>
+<p>For <strong>startup at sign-in</strong>, press <code>Win+R</code>, enter <code>shell:startup</code> and put a shortcut to <code>run_world_journal.bat</code> in that folder. In the shortcut's properties, set <strong>Run</strong> to <strong>Minimized</strong>.</p>
+<p>For <strong>startup before sign-in</strong>, run these commands in a terminal as administrator. Reopen the terminal after installing NSSM if <code>nssm</code> is unavailable.</p>
+<div class="highlight"><pre><span></span><code><span class="n">winget</span> <span class="n">install</span> <span class="p">-</span><span class="n">-id</span> <span class="n">NSSM</span><span class="p">.</span><span class="n">NSSM</span> <span class="p">-</span><span class="o">-exact</span>
 <span class="n">nssm</span> <span class="n">install</span> <span class="n">WorldJournal</span>
 </code></pre></div>
-<p>Select <code>run_world_journal.bat</code> as the application path, install the service and start it with:</p>
-<div class="highlight"><pre><span></span><code><span class="n">nssm</span> <span class="nb">start </span><span class="n">WorldJournal</span>
-</code></pre></div>
-<h2 id="updating">Updating<a class="headerlink" href="#updating" title="Permanent link">#</a></h2>
-<p>Stop the server, open PowerShell in the project folder and run:</p>
+<p>In the <strong>Application</strong> tab, set <strong>Path</strong> to <code>cmd.exe</code> in your Windows <code>System32</code> folder, <strong>Startup directory</strong> to your project folder and <strong>Arguments</strong> to <code>/d /c run_world_journal.bat</code>. In the <strong>Log on</strong> tab, choose the Windows account that owns the installation. Click <strong>Install service</strong>, then run <code>nssm start WorldJournal</code>.</p>
+<h3 id="updating-a-manual-install">Updating a Manual Install<a class="headerlink" href="#updating-a-manual-install" title="Permanent link">#</a></h3>
+<p>Make a backup in <strong>Settings → Backup</strong>, then stop the app. From the project folder, run the update commands and start the app again.</p>
+<p>If your manual install has no <code>.venv</code> folder, run <code>python -m venv .venv</code> first.</p>
 <div class="highlight"><pre><span></span><code><span class="n">git</span> <span class="n">pull</span>
 <span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">-r</span> <span class="n">requirements</span><span class="p">.</span><span class="n">txt</span>
 <span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">manage</span><span class="p">.</span><span class="n">py</span> <span class="n">migrate</span>
 <span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">manage</span><span class="p">.</span><span class="n">py</span> <span class="n">createcachetable</span> <span class="n">world_journal_cache</span>
 <span class="p">.\.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">manage</span><span class="p">.</span><span class="n">py</span> <span class="n">collectstatic</span> <span class="p">-</span><span class="n">-noinput</span>
 </code></pre></div>
-<p>Start the server again and use <code>Ctrl+F5</code> in the browser so updated static files are loaded.</p>
-<blockquote>
-<p><strong>Note:</strong> Export a backup from <strong>Settings &gt; Backup</strong> before a major update. The app keeps personal data in <code>db.sqlite3</code> and uploaded journal images in <code>media/</code>.</p>
-</blockquote>
 <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
 <p><a class="md-button" href="../../configuration/remote-access/">Read the Remote Access Guide</a>
 <a class="md-button" href="../../configuration/authentication/">Read the Authentication Guide</a></p>
@@ -1337,6 +1305,8 @@ Set WshShell = Nothing
     
     
       <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/screenshot-viewer.js"></script>
       
     
   </body>

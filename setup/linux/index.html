@@ -613,10 +613,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#run-automatically-on-boot" class="md-nav__link">
+  <a href="#start-at-boot" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Run Automatically on Boot
+        Start at Boot
       
     </span>
   </a>
@@ -743,34 +743,6 @@
     
   
     Remote Access
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../configuration/data-and-backups/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Data and Backups
   
 
     
@@ -1111,10 +1083,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#run-automatically-on-boot" class="md-nav__link">
+  <a href="#start-at-boot" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Run Automatically on Boot
+        Start at Boot
       
     </span>
   </a>
@@ -1155,90 +1127,67 @@
 <h1 id="setup-for-linux-ubuntudebian">Setup for Linux (Ubuntu/Debian)<a class="headerlink" href="#setup-for-linux-ubuntudebian" title="Permanent link">#</a></h1>
 <ol>
 <li>
-<p>Install Python, virtual environment support and Git:</p>
+<p>Install Python 3.13 and Git.</p>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update
-sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>python3<span class="w"> </span>python3-pip<span class="w"> </span>python3-venv<span class="w"> </span>git
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>python3.13<span class="w"> </span>python3.13-venv<span class="w"> </span>git
 </code></pre></div>
+<p>If APT reports that the Python packages are unavailable, install Git with <code>sudo apt install git</code> and run <code>uv python install 3.13</code> after <a href="https://docs.astral.sh/uv/getting-started/installation/">installing uv</a>.</p>
 </li>
 <li>
-<p>Navigate to the folder where you want to keep the app, then clone the repository:</p>
+<p>Open a terminal in the folder where you want to keep the app.</p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/mihail-pop/world-journal.git
 <span class="nb">cd</span><span class="w"> </span>world-journal
+python3.13<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
 </code></pre></div>
 </li>
 <li>
-<p>Create the virtual environment:</p>
-<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
-</code></pre></div>
-</li>
-<li>
-<p>Install the dependencies:</p>
+<p>Install the dependencies, set up the database and collect static files.</p>
 <div class="highlight"><pre><span></span><code>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
-</code></pre></div>
-</li>
-<li>
-<p>Create the database and news cache table:</p>
-<div class="highlight"><pre><span></span><code>.venv/bin/python<span class="w"> </span>manage.py<span class="w"> </span>migrate
+.venv/bin/python<span class="w"> </span>manage.py<span class="w"> </span>migrate
 .venv/bin/python<span class="w"> </span>manage.py<span class="w"> </span>createcachetable<span class="w"> </span>world_journal_cache
+.venv/bin/python<span class="w"> </span>manage.py<span class="w"> </span>collectstatic<span class="w"> </span>--noinput
 </code></pre></div>
 </li>
 <li>
-<p>Collect the static files used by both runserver and Waitress:</p>
-<div class="highlight"><pre><span></span><code>.venv/bin/python<span class="w"> </span>manage.py<span class="w"> </span>collectstatic<span class="w"> </span>--noinput
+<p>Start World Journal. Replace <code>Europe/London</code> with your timezone.</p>
+<div class="highlight"><pre><span></span><code><span class="nv">TZ</span><span class="o">=</span>Europe/London<span class="w"> </span>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>waitress<span class="w"> </span>--listen<span class="o">=</span><span class="m">0</span>.0.0.0:8091<span class="w"> </span>--threads<span class="o">=</span><span class="m">8</span><span class="w"> </span>config.wsgi:application
 </code></pre></div>
 </li>
 <li>
-<p>Start World Journal with your IANA timezone:</p>
-<div class="highlight"><pre><span></span><code><span class="nv">TZ</span><span class="o">=</span>Europe/Bucharest<span class="w"> </span>.venv/bin/python<span class="w"> </span>manage.py<span class="w"> </span>runserver<span class="w"> </span><span class="m">0</span>.0.0.0:8000<span class="w"> </span>--noreload
-</code></pre></div>
-<p>Or use Waitress for a machine that will keep the app running:</p>
-<div class="highlight"><pre><span></span><code><span class="nv">TZ</span><span class="o">=</span>Europe/Bucharest<span class="w"> </span>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>waitress<span class="w"> </span>--listen<span class="o">=</span><span class="m">0</span>.0.0.0:8000<span class="w"> </span>--threads<span class="o">=</span><span class="m">8</span><span class="w"> </span>config.wsgi:application
-</code></pre></div>
-</li>
-<li>
-<p>Open <a href="http://localhost:8000">http://localhost:8000</a>.</p>
+<p>Open <a href="http://localhost:8091">http://localhost:8091</a>. To stop the app, press <code>Ctrl+C</code> in the terminal.</p>
 </li>
 </ol>
-<p>The terminal must remain open while the app is running. Press <code>Ctrl+C</code> when you want to stop it.</p>
 <h2 id="access-from-other-devices">Access from Other Devices<a class="headerlink" href="#access-from-other-devices" title="Permanent link">#</a></h2>
-<p>Find the host computer's IP address:</p>
-<div class="highlight"><pre><span></span><code>hostname<span class="w"> </span>-I
-</code></pre></div>
-<p>A device on the same trusted network can open an address such as <code>http://192.168.1.15:8000</code>. Everyone who can reach the server can access the shared app unless <a href="../../configuration/authentication/">Authentication</a> is enabled.</p>
-<h2 id="run-automatically-on-boot">Run Automatically on Boot<a class="headerlink" href="#run-automatically-on-boot" title="Permanent link">#</a></h2>
-<p>Create <code>/etc/systemd/system/worldjournal.service</code> and replace the username and project path:</p>
+<p>Run <code>hostname -I</code> to find the host's IP address. On a device on the same network, open an address like <code>http://192.168.1.15:8091</code>.</p>
+<h2 id="start-at-boot">Start at Boot<a class="headerlink" href="#start-at-boot" title="Permanent link">#</a></h2>
+<p>Open the service file with <code>sudo nano /etc/systemd/system/worldjournal.service</code>. Paste the configuration below and replace the username, project paths and timezone.</p>
 <div class="highlight"><pre><span></span><code><span class="k">[Unit]</span>
-<span class="na">Description</span><span class="o">=</span><span class="s">World Journal Waitress Server</span>
+<span class="na">Description</span><span class="o">=</span><span class="s">World Journal</span>
 <span class="na">After</span><span class="o">=</span><span class="s">network.target</span>
 
 <span class="k">[Service]</span>
 <span class="na">User</span><span class="o">=</span><span class="s">YOUR_LINUX_USERNAME</span>
 <span class="na">WorkingDirectory</span><span class="o">=</span><span class="s">/PATH/TO/YOUR/world-journal</span>
-<span class="na">Environment</span><span class="o">=</span><span class="s">&quot;TZ=Europe/Bucharest&quot;</span>
-<span class="na">ExecStart</span><span class="o">=</span><span class="s">/PATH/TO/YOUR/world-journal/.venv/bin/python -m waitress --listen=0.0.0.0:8000 --threads=8 config.wsgi:application</span>
-<span class="na">Restart</span><span class="o">=</span><span class="s">always</span>
+<span class="na">Environment</span><span class="o">=</span><span class="s">&quot;TZ=Europe/London&quot;</span>
+<span class="na">ExecStart</span><span class="o">=</span><span class="s">&quot;/PATH/TO/YOUR/world-journal/.venv/bin/python&quot;</span><span class="w"> </span><span class="na">-m waitress --listen</span><span class="o">=</span><span class="s">0.0.0.0:8091 --threads=8 config.wsgi:application</span>
+<span class="na">Restart</span><span class="o">=</span><span class="s">on-failure</span>
 
 <span class="k">[Install]</span>
 <span class="na">WantedBy</span><span class="o">=</span><span class="s">multi-user.target</span>
 </code></pre></div>
-<p>Activate it:</p>
+<p>In nano, press <code>Ctrl+O</code>, then <code>Enter</code> to save and <code>Ctrl+X</code> to exit. Stop any copy running in your terminal before starting the service.</p>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload
-sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>worldjournal
-sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>worldjournal
+sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>worldjournal
 </code></pre></div>
-<p>Use <code>sudo systemctl status worldjournal</code> to inspect its state.</p>
 <h2 id="updating">Updating<a class="headerlink" href="#updating" title="Permanent link">#</a></h2>
-<p>Stop the server, open a terminal in the project folder and run:</p>
+<p>Make a backup in <strong>Settings → Backup</strong>, then stop the app. If it runs as a service, use <code>sudo systemctl stop worldjournal</code>. From the project folder, run the update commands.</p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>pull
 .venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
 .venv/bin/python<span class="w"> </span>manage.py<span class="w"> </span>migrate
 .venv/bin/python<span class="w"> </span>manage.py<span class="w"> </span>createcachetable<span class="w"> </span>world_journal_cache
 .venv/bin/python<span class="w"> </span>manage.py<span class="w"> </span>collectstatic<span class="w"> </span>--noinput
 </code></pre></div>
-<p>Start the server again and perform a hard refresh in the browser so updated static files are loaded.</p>
-<blockquote>
-<p><strong>Note:</strong> Export a backup from <strong>Settings &gt; Backup</strong> before a major update. The app keeps personal data in <code>db.sqlite3</code> and uploaded journal images in <code>media/</code>.</p>
-</blockquote>
+<p>Start the app again. For the service, use <code>sudo systemctl start worldjournal</code>.</p>
 <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
 <p><a class="md-button" href="../../configuration/remote-access/">Read the Remote Access Guide</a>
 <a class="md-button" href="../../configuration/authentication/">Read the Authentication Guide</a></p>
@@ -1309,6 +1258,8 @@ sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">en
     
     
       <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/screenshot-viewer.js"></script>
       
     
   </body>

@@ -671,34 +671,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../configuration/data-and-backups/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Data and Backups
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -997,10 +969,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#countries" class="md-nav__link">
+  <a href="#journal-and-country-data" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Countries
+        Journal and Country Data
       
     </span>
   </a>
@@ -1008,6 +980,18 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#key-models-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Models Overview
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Key Models Overview">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#journal" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1017,8 +1001,19 @@
   </a>
   
 </li>
+        
+          <li class="md-nav__item">
+  <a href="#countries-and-settings" class="md-nav__link">
+    <span class="md-ellipsis">
       
-        <li class="md-nav__item">
+        Countries and Settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#news" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1026,6 +1021,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1111,10 +1111,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#countries" class="md-nav__link">
+  <a href="#journal-and-country-data" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Countries
+        Journal and Country Data
       
     </span>
   </a>
@@ -1122,6 +1122,18 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#key-models-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Models Overview
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Key Models Overview">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#journal" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1131,8 +1143,19 @@
   </a>
   
 </li>
+        
+          <li class="md-nav__item">
+  <a href="#countries-and-settings" class="md-nav__link">
+    <span class="md-ellipsis">
       
-        <li class="md-nav__item">
+        Countries and Settings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#news" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1140,6 +1163,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1175,51 +1203,37 @@
 
 
 <h1 id="database-schema">Database Schema<a class="headerlink" href="#database-schema" title="Permanent link">#</a></h1>
-<p>World Journal uses Django's ORM with one local SQLite database. The schema keeps permanent personal research separate from temporary feed cache while allowing countries to connect the rest of the app.</p>
-<h2 id="countries">Countries<a class="headerlink" href="#countries" title="Permanent link">#</a></h2>
-<p><code>Country</code> stores the stable two-character identity used by routes and relationships. The original 238 entries use ISO-backed data. The 14 additional Natural Earth areas use reviewed local <code>X</code> keys and set <code>is_custom</code>.</p>
-<p>Key related models are:</p>
+<p>Django models live in <code>core/models.py</code>, <code>countries/models.py</code>, <code>journal/models.py</code> and <code>news/models.py</code>. The default SQLite database is <code>database/db.sqlite3</code>. The Windows installer stores it under <code>library/database/</code>.</p>
+<h2 id="journal-and-country-data">Journal and Country Data<a class="headerlink" href="#journal-and-country-data" title="Permanent link">#</a></h2>
+<p><code>Entry</code> and <code>EntrySection</code> share text and source fields through the abstract <code>ResearchContent</code> model. Rich text is stored as JSON in <code>body</code>. <code>body_text</code> holds plain text for search.</p>
+<p><code>Country.code</code> is the key shared by Journal tags, favorites and presets. ISO codes cover most entries. Bundled custom territories use local <code>X</code> codes. Their display names and facts can be edited while their keys stay the same.</p>
+<h2 id="key-models-overview">Key Models Overview<a class="headerlink" href="#key-models-overview" title="Permanent link">#</a></h2>
+<h3 id="journal">Journal<a class="headerlink" href="#journal" title="Permanent link">#</a></h3>
 <ul>
-<li><strong><code>TerritoryDetails</code></strong> stores local fact and name overrides for custom territories.</li>
-<li><strong><code>CountryFavorite</code></strong> stores shared favorites.</li>
-<li><strong><code>MapPreset</code></strong> stores each named color preset.</li>
-<li><strong><code>PresetCountry</code></strong> assigns a color to a country inside a preset.</li>
-<li><strong><code>PresetColorGroup</code></strong> stores optional group titles used by the legend.</li>
-<li><strong><code>MapPersonalState</code></strong> records which preset is active.</li>
-<li><strong><code>CountryProfile</code></strong> connects a country Overview note to the Journal.</li>
+<li><strong><code>Entry</code></strong> stores the main record, collection, country tags and source details. <code>updated_at</code> is the Activity Date. <code>created_at</code>, <code>source_published_at</code> and <code>event_date</code> record separate dates.</li>
+<li><strong><code>EntrySection</code></strong> stores ordered sections within an entry. Each section can have its own source or video reference.</li>
+<li><strong><code>Collection</code></strong> groups entries. <strong><code>Attachment</code></strong> links uploaded files under <code>media/</code> to an entry or section.</li>
+<li><strong><code>DeletedEntry</code></strong> records deleted IDs so an open editor cannot recreate them during autosave.</li>
 </ul>
-<p>Names are display data, not relationship keys. Editing a custom territory name does not replace its country row or break existing tags.</p>
-<h2 id="journal">Journal<a class="headerlink" href="#journal" title="Permanent link">#</a></h2>
-<p><code>ResearchContent</code> contains fields shared by entries and subsections. <code>Entry</code> and <code>EntrySection</code> inherit from it so both can hold Markdown and structured references without duplicating unrelated tables.</p>
+<h3 id="countries-and-settings">Countries and Settings<a class="headerlink" href="#countries-and-settings" title="Permanent link">#</a></h3>
 <ul>
-<li><strong><code>Collection</code></strong> organizes entries.</li>
-<li><strong><code>Entry</code></strong> stores the main record, UUID, type, dates, flags and country relationships.</li>
-<li><strong><code>EntrySection</code></strong> stores ordered child sections.</li>
-<li><strong><code>Attachment</code></strong> stores metadata for uploaded local images.</li>
+<li><strong><code>Country</code></strong> stores stable codes and names. <strong><code>TerritoryDetails</code></strong> holds edits to bundled custom territories.</li>
+<li><strong><code>CountryFavorite</code></strong> records favorites. <strong><code>CountrySelection</code></strong> counts selections to rank countries for the next Google News sweep.</li>
+<li><strong><code>MapPreset</code></strong> defines a preset. <strong><code>PresetCountry</code></strong> assigns a color to a country and <strong><code>PresetColorGroup</code></strong> stores legend labels and order.</li>
+<li><strong><code>CountryProfile</code></strong> links a country to its Overview note.</li>
+<li><strong><code>AppSettings</code></strong> holds shared preferences such as theme, font, map display, home country and active preset.</li>
 </ul>
-<p>Uploaded files live under <code>media/</code>; the database stores their relationships and metadata. Signals handle deliberate cleanup when records are removed.</p>
-<h2 id="news">News<a class="headerlink" href="#news" title="Permanent link">#</a></h2>
-<p>Feed snapshots use Django's <code>world_journal_cache</code> database table. The durable news models are used for preferences, custom sources and bounded history:</p>
+<h3 id="news">News<a class="headerlink" href="#news" title="Permanent link">#</a></h3>
 <ul>
-<li><strong><code>ArchivedNews</code></strong> stores normalized article or video metadata for the rolling archive.</li>
-<li><strong><code>ArchivedNewsSource</code></strong> connects archived items to their source identity.</li>
-<li><strong><code>ArchivedNewsCountry</code></strong> records country matches.</li>
-<li><strong><code>SourcePreference</code></strong> stores enabled or disabled source choices.</li>
-<li><strong><code>NewsPreferences</code></strong> stores shared refresh settings.</li>
-<li><strong><code>CustomSource</code></strong> stores user-added feeds and channels.</li>
+<li><strong><code>CustomSource</code></strong> stores user-added feeds or channels. <strong><code>SourcePreference</code></strong> stores enabled and disabled choices. <strong><code>NewsPreferences</code></strong> holds the refresh interval, archive budget and Google News request gaps.</li>
+<li><strong><code>FeedState</code></strong> indexes when each cached feed expires and what has been archived. <strong><code>FeedSchedule</code></strong> stores refresh deadlines and sweep progress. Feed payloads live separately in <code>world_journal_cache</code>.</li>
+<li><strong><code>ArchivedNews</code></strong> stores article and video metadata. <strong><code>ArchivedNewsSource</code></strong> records which feeds supplied an item and <strong><code>ArchivedNewsCountry</code></strong> records country matches.</li>
+<li><strong><code>ArchiveUsage</code></strong> tracks estimated bytes and item count for pruning. Journal saves are stored separately from the rolling archive.</li>
 </ul>
-<p>The archive keeps metadata only. It is limited to 90 days, 50,000 items and an approximate 100 MiB accounted metadata budget.</p>
 <h2 id="backups-and-migrations">Backups and Migrations<a class="headerlink" href="#backups-and-migrations" title="Permanent link">#</a></h2>
-<p>Django migrations are the source of truth for schema changes. Country catalog migrations also seed stable country rows that other records reference.</p>
-<p>Portable backups use their own versioned format rather than exposing a raw database dump. Backup format 5 includes custom territory edits and remains able to read formats 1 through 4.</p>
-<p>When adding or changing a stored model, review all of these areas together:</p>
-<ol>
-<li>the Django model and migration;</li>
-<li>portable export and import mappings;</li>
-<li>merge and conflict behavior;</li>
-<li>invalidation of retained browser views;</li>
-<li>documentation for any user-visible data.</li>
-</ol>
+<p>The ZIP stores Journal entries, images, presets and settings. Login accounts and archived news stay in the local database. Map position and player state stay in the browser.</p>
+<p>Import validates records and attachments before writing. It recalculates conflicts when you confirm, skips existing entries and adds new records in a database transaction.</p>
+<p>Django migrations define the schema and seed the country catalog. When changing a model included in backups, update the versioned mappings and import handling in <code>core/backups.py</code>.</p>
 
 
 
@@ -1286,6 +1300,8 @@
     
     
       <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/screenshot-viewer.js"></script>
       
     
   </body>

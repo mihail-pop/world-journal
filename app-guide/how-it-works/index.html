@@ -671,34 +671,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../configuration/data-and-backups/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Data and Backups
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -859,7 +831,7 @@
   <a href="#1-where-the-data-comes-from" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Where the Data Comes From
+        1. Where the data comes from
       
     </span>
   </a>
@@ -878,32 +850,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-feed-refreshing" class="md-nav__link">
+  <a href="#3-longevity-and-source-reliability" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Feed Refreshing
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#4-page-memory" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Page Memory
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-reliability-and-longevity" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Reliability and Longevity
+        3. Longevity and Source Reliability
       
     </span>
   </a>
@@ -1125,7 +1075,7 @@
   <a href="#1-where-the-data-comes-from" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. Where the Data Comes From
+        1. Where the data comes from
       
     </span>
   </a>
@@ -1144,32 +1094,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-feed-refreshing" class="md-nav__link">
+  <a href="#3-longevity-and-source-reliability" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Feed Refreshing
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#4-page-memory" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Page Memory
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-reliability-and-longevity" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Reliability and Longevity
+        3. Longevity and Source Reliability
       
     </span>
   </a>
@@ -1197,35 +1125,21 @@
 
 
 <h1 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">#</a></h1>
-<p>On this page I will explain the high-level flow of World Journal and the choices behind how it stores and refreshes information.</p>
-<h2 id="1-where-the-data-comes-from">1. Where the Data Comes From<a class="headerlink" href="#1-where-the-data-comes-from" title="Permanent link">#</a></h2>
-<p>The country catalog and map geometry are bundled with the app from a pinned Natural Earth dataset. Country facts are also bundled as reviewed snapshots rather than fetched every time a page opens.</p>
-<p>Current news comes from external feeds:</p>
+<h2 id="1-where-the-data-comes-from">1. Where the data comes from<a class="headerlink" href="#1-where-the-data-comes-from" title="Permanent link">#</a></h2>
+<p>World Journal uses these sources for news, maps and country facts.</p>
 <ul>
-<li>Google News RSS for broad country and world searches;</li>
-<li>RSS or Atom feeds published by regional news organizations;</li>
-<li>public YouTube channel feeds for recent videos.</li>
+<li><a href="https://news.google.com/">Google News</a> RSS for country searches and world headlines</li>
+<li>Publisher RSS and Atom feeds for articles</li>
+<li>Public YouTube channel feeds for recent videos</li>
+<li>Bundled Natural Earth boundaries and Wikidata snapshots for country outlines and facts</li>
+<li><a href="https://openfreemap.org/">OpenFreeMap</a> for the Terrain basemap</li>
 </ul>
-<p>The app stores normalized metadata from those feeds. It does not scrape full articles, bypass paywalls or download videos. Selecting an article opens the original result or publisher page.</p>
+<p>While the server is running, publisher and YouTube feeds refresh every six hours by default. Google News uses a separate 24-hour schedule. Both add one to five minutes to the interval.</p>
 <h2 id="2-local-storage">2. Local Storage<a class="headerlink" href="#2-local-storage" title="Permanent link">#</a></h2>
-<p>Personal data is saved in a local SQLite database. Uploaded journal images are stored in the local <code>media/</code> folder.</p>
-<p>This includes entries, collections, country tags, favorites, map presets, source preferences and custom territory edits. No external personal-data service is involved.</p>
-<p>Optional authentication uses a Django administrator account as one gate around the whole installation. It does not create separate data for each account. Everyone who is allowed into one installation shares the same journal and settings.</p>
-<p>Some presentation choices belong only to the current browser. Themes, the home country, map display settings and player position use browser storage so two browsers can keep different layouts while sharing the same journal.</p>
-<h2 id="3-feed-refreshing">3. Feed Refreshing<a class="headerlink" href="#3-feed-refreshing" title="Permanent link">#</a></h2>
-<p>A bounded scheduler runs inside Django while the server is active. It refreshes enabled feeds in the background with a small worker pool.</p>
-<p>The normal refresh interval is 12 hours plus a separate random 1 to 30 minutes for each feed before it becomes due. That random time is not a delay inserted between every download. Missing feeds and manual refresh requests can start promptly.</p>
-<p>When a country is selected, its missing or due feeds receive priority. Existing cached content remains usable when a provider temporarily fails. Repeated failures back off instead of retrying continuously.</p>
-<blockquote>
-<p><strong>Note:</strong> The scheduler is intentionally part of the Django process. World Journal does not require Celery, Redis or a separate worker service.</p>
-</blockquote>
-<h2 id="4-page-memory">4. Page Memory<a class="headerlink" href="#4-page-memory" title="Permanent link">#</a></h2>
-<p>World Journal uses Django templates and HTMX rather than a separate frontend application. Normal URLs still work directly, while top-level navigation replaces only the main content area.</p>
-<p>The browser retains one Map, Journal, News and Countries workspace. This is why the map canvas, camera, selected country, loaded tabs, reading position and unsaved Journal form can survive a trip to another section.</p>
-<p>The video player and notifications belong to the persistent shell outside that replaced area. A full refresh still starts a new browser workspace and stops the current video.</p>
-<h2 id="5-reliability-and-longevity">5. Reliability and Longevity<a class="headerlink" href="#5-reliability-and-longevity" title="Permanent link">#</a></h2>
-<p>External feeds can move, fail or change format. They are kept behind adapters and source configuration so one provider does not define the entire app.</p>
-<p>The parts that matter most are local. A feed shutting down does not remove saved Journal entries, local images, favorites or presets. The app may need a new source configuration, but your explicit research remains on your machine and can be exported in a portable backup.</p>
+<p>Journal entries, favorites, presets and settings live in <code>database/db.sqlite3</code>. Uploaded images live in <code>media/</code>. The Windows installer keeps both folders under <code>library/</code>. Map position and video playback state are saved in your browser.</p>
+<p>News stores article and video details in a rolling archive. When the archive reaches the storage limit you chose in <strong>Settings &gt; Sources</strong>, World Journal removes the oldest items. Entries saved to the Journal stay there until you delete them.</p>
+<h2 id="3-longevity-and-source-reliability">3. Longevity and Source Reliability<a class="headerlink" href="#3-longevity-and-source-reliability" title="Permanent link">#</a></h2>
+<p>Your Journal and bundled country facts stay available when a source goes offline. News can still show previously fetched articles and videos. If Terrain tiles are unavailable, switch to Simple or Adventure to use the bundled map.</p>
 
 
 
@@ -1292,6 +1206,8 @@
     
     
       <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/screenshot-viewer.js"></script>
       
     
   </body>
