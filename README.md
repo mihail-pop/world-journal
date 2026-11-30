@@ -3,7 +3,8 @@
   <a href="https://mihail-pop.github.io/world-journal/">Documentation</a>
 </p>
 
-The app is usable but still work in progress, I will update the readme and documentation when I think it's good enough to share it with others. :) 
+This is a self hosted app to keep track of world news in a personal journal. I will use the app myself and keep it maintained. I will never ask for donations or try to monetize the app in any form. People using it is more than enough!
+> **Note:** I added the open source AGPL license to make contributing easier, hoping nobody would try to monetize the app with the "commercial use" clause. I personally disapprove of that.
 
 ## Features
 
@@ -16,7 +17,18 @@ The app is usable but still work in progress, I will update the readme and docum
 - Browse a rolling 90-day news archive without downloading article bodies or videos.
 - Keep one movable video player running while navigating through the app.
 
-## Demo 
+## Demo - [Youtube Video](https://youtu.be/hD_dpnc_tmk)
+| <img src="https://github.com/user-attachments/assets/2c2e9d2a-4cd4-49d7-bbab-0bcfc85093a4" width="500" /> | <img src="https://github.com/user-attachments/assets/946be535-6b4e-4473-ae21-1467e29c05db" width="500" /> |
+| :-----------------------------------------: | :-----------------------------------------: |
+|                 Map                    |               Drawer                   |
+
+| <img src="https://github.com/user-attachments/assets/d1834e05-04e2-4b99-b643-81861c9cbf19" width="500" /> | <img src="https://github.com/user-attachments/assets/5b241ceb-a25f-4470-8526-bfe463ba4681" width="500" /> |
+| :-----------------------------------------: | :-----------------------------------------: |
+|               News                  |               Countries                   |
+
+| <img src="https://github.com/user-attachments/assets/e1d66a15-e59e-4a0e-9980-12a97a21d6ed"  width="500" /> | <img src="https://github.com/user-attachments/assets/4cfb3e30-9b89-430d-bf18-9b8d333b1cc4" width="500" /> |
+| :-----------------------------------------: | :-----------------------------------------: |
+|               Journal                  |               Editor                   |
 
 ## Setup
 
