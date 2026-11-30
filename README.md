@@ -8,14 +8,13 @@ This is a self hosted app to keep track of world news in a personal journal. I w
 
 ## Features
 
-- Explore 238 countries and 14 custom territories on Simple, Terrain and Adventure maps.
-- Search countries, capitals and over 7,000 cities and towns from any page, and open them on the map.
-- Follow country and world news from Google News, regional RSS feeds and public YouTube feeds.
-- Keep Markdown notes, article references, video timestamps, country tags and local images in one journal.
-- Organize entries into collections and search or filter them by country, date and type.
-- Save favorite countries and create named map color presets.
-- Browse a rolling 90-day news archive without downloading article bodies or videos.
-- Keep one movable video player running while navigating through the app.
+- Search and explore countries, territories and cities across different map styles.
+- Follow country and world news from Google News, RSS feeds and YouTube.
+- Keep rich text notes, article links, timestamps and images in your journal.
+- Organize entries into collections and filter by country, date or type.
+- Save favorite countries and map color presets.
+- Browse older stories with a 90-day news archive.
+- Watch videos through a movable player while browsing the site.
 
 ## Demo - [Youtube Video](https://youtu.be/hD_dpnc_tmk)
 | <img src="https://github.com/user-attachments/assets/2c2e9d2a-4cd4-49d7-bbab-0bcfc85093a4" width="500" /> | <img src="https://github.com/user-attachments/assets/946be535-6b4e-4473-ae21-1467e29c05db" width="500" /> |
@@ -40,3 +39,5 @@ You can run World Journal either with Docker or natively on your personal comput
   <a href="https://mihail-pop.github.io/world-journal/setup/mac/"><strong>Mac Setup</strong></a> &nbsp;&nbsp;|&nbsp;&nbsp;
   <a href="https://mihail-pop.github.io/world-journal/setup/linux/"><strong>Linux Setup</strong></a>
 </p>
+
+For Windows 11 you can also use the [Windows Installer](https://github.com/mihail-pop/world-journal/releases/latest/download/WorldJournalSetup.exe)

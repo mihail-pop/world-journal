@@ -1,33 +1,46 @@
 # Introduction
 
-<!--
 ## Demo Video
 
-Add the World Journal demo embed here.
--->
+<iframe width="100%" height="450" src="https://www.youtube.com/embed/hD_dpnc_tmk" title="World Journal Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 8px;"></iframe>
+
 
 ## Screenshots
 
 *(Click the tabs below to view different pages of the app. Click a screenshot to enlarge it.)*
 
-=== "Map"
-    <img class="docs-screenshot" src="images/map.webp" alt="Map with Romania selected" style="border-radius: 8px; border: 1px solid #333;" />
+=== "Terrain Map"
+    <img class="docs-screenshot" src="images/Terrain.png" alt="Terrain Map" style="border-radius: 8px; border: 1px solid #333;" />
+
+=== "Simple Map"
+    <img class="docs-screenshot" src="images/Simple.png" alt="Simple Map" style="border-radius: 8px; border: 1px solid #333;" />
+
+=== "Adventure Map"
+    <img class="docs-screenshot" src="images/Adventure.png" alt="Adventure Map" style="border-radius: 8px; border: 1px solid #333;" />
+
+=== "Map Drawer"
+    <img class="docs-screenshot" src="images/MapDrawer.png" alt="Map Drawer" style="border-radius: 8px; border: 1px solid #333;" />
+
+=== "News Articles"
+    <img class="docs-screenshot" src="images/NewsArticles.png" alt="News Articles" style="border-radius: 8px; border: 1px solid #333;" />
+
+=== "News Videos"
+    <img class="docs-screenshot" src="images/NewsVideos.png" alt="News Videos" style="border-radius: 8px; border: 1px solid #333;" />
 
 === "Journal"
-    <img class="docs-screenshot" src="images/journal.webp" alt="Journal with sample entries and collections" style="border-radius: 8px; border: 1px solid #333;" />
+    <img class="docs-screenshot" src="images/Journal.png" alt="Journal" style="border-radius: 8px; border: 1px solid #333;" />
 
-=== "News"
-    <img class="docs-screenshot" src="images/news.webp" alt="News page with sample articles" style="border-radius: 8px; border: 1px solid #333;" />
-
-=== "Countries"
-    <img class="docs-screenshot" src="images/countries.webp" alt="Countries page showing an overview of Japan" style="border-radius: 8px; border: 1px solid #333;" />
+=== "Editor"
+    <img class="docs-screenshot" src="images/Editor.png" alt="Editor" style="border-radius: 8px; border: 1px solid #333;" />
 
 === "Settings"
-    <img class="docs-screenshot" src="images/settings.webp" alt="Settings preferences" style="border-radius: 8px; border: 1px solid #333;" />
+    <img class="docs-screenshot" src="images/Settings.png" alt="Settings" style="border-radius: 8px; border: 1px solid #333;" />
 
 ## My Note
 
-World Journal is a self-hosted app for exploring countries, following the news and keeping a personal research journal.
+Welcome to the documentation :) and thank you for checking out World Journal!
+
+I don't want to repeat the whole "[My Note](https://mihail-pop.github.io/media-journal/#my-note)" from media journal, but I want you to know everything I wrote there also applies here. And I hope you enjoy whichever one you try!
 
 ---
 
